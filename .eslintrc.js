@@ -9,16 +9,9 @@ module.exports = {
     env: {
         browser: true
     },
-    extends: ["@gb/eslint-config-gb", "plugin:vue/recommended"],
+    extends: ["eslint-config-lj", "plugin:vue/recommended"],
     plugins: ["vue"],
     rules: {
-        'no-prototype-builtins': 'off',
-        'prettier/prettier': 'off',
-        // allow async-await
-        'generator-star-spacing': 'off',
-        // allow debugger during development
-        'no-debugger': 'off',
-
         // 修改vue/html中缩进
         "vue/html-indent": [
             "error",
