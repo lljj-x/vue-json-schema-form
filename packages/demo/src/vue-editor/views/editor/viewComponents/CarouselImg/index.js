@@ -3,30 +3,18 @@
  */
 
 import propsSchema from './CarouselImg.json';
-import uiSchema from './uiSchema.json';
+import uiSchema from './uiSchema.js';
+import errorSchema from './errSchema.js';
 
-const View = () => import('./component/View.vue');
+const View = () => import('./View.vue');
 
 const NAME = propsSchema.id;
 const componentViewName = `${NAME}View`;
-
-const customRule = ({
-    field,
-    value,
-    rootFormData,
-    callback
-}) => {
-    if (field === 'imgList.0.dateTimeArray') {
-        return callback('永远校验失败');
-    }
-
-    return callback();
-};
 
 export {
     componentViewName,
     View,
     propsSchema,
     uiSchema,
-    customRule
+    errorSchema
 };
