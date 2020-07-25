@@ -3,7 +3,7 @@
  */
 
 import propsSchema from './propsSchema.json';
-import uiSchema from './uiSchema.json';
+import uiSchema from './uiSchema.js';
 
 const View = () => import('./View.vue');
 
