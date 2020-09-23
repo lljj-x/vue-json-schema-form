@@ -31,6 +31,7 @@
                 <EditorToolBar
                     :current-use-component-num="currentUseComponentNum"
                     :drag-group="dragOptions.group"
+                    :config-tools="configTools"
                     @onFilter="$message.error('该组件添加数目已达上限！')"
                 >
                 </EditorToolBar>
@@ -52,8 +53,7 @@
                                  :class="{
                                      draggableSlot: item.$$slot,
                                      draggableItem: !item.$$slot,
-                                     [`draggableSlot_${item.$$slot}`]: item.$$slot,
-                                     [$style.viewComponentItem]: true
+                                     [`draggableSlot_${item.$$slot}`]: item.$$slot
                                  }"
                             >
                                 <ViewComponentWrap
@@ -124,15 +124,18 @@
     import configTools from './config/tools';
     import configDefaultItems from './config/defaultItems';
 
-    import { getComponentsConfig } from './common/utils';
+    import { getComponentsAndInitToolsConfig } from './common/utils';
 
     import { generateEditorItem } from './common/editorData';
     import './common/registerExtraElementComponent';
 
+    // 工具栏配置的组件
+    const components = getComponentsAndInitToolsConfig(configTools);
+
     export default {
         name: 'Editor',
         components: {
-            ...getComponentsConfig(configTools),
+            ...components,
             VueElementForm,
             Draggable,
             EditorToolBar,
@@ -143,6 +146,7 @@
             return {
                 loading: false,
                 isPreview: false,
+                configTools,
                 scale: 70,
                 editComponentList: [],
                 editHeaderComponentList: [], // 兼容header slot ，插件内部实现导致必须分割多分数据
@@ -441,8 +445,9 @@
                 transform: translate(-50%, 0);
                 cursor: auto;
                 box-shadow: none;
-                &:hover, &:active{
-                    box-shadow: none;
+                &:after {
+                    display: none;
+                    content: none;
                 }
             }
         }
@@ -580,11 +585,6 @@
             .el-image {
                 vertical-align: top;
             }
-        }
-    }
-    .viewComponentItem {
-        &+.viewComponentItem {
-            margin-top: 10px;
         }
     }
     .ghost {
