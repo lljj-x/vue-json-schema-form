@@ -9,7 +9,7 @@ export function vm2Api(vmData) {
     }));
 }
 
-export function getComponentMap(configTools) {
+function getComponentMap(configTools) {
     const componentList = configTools.reduce((preVal, curVal) => [
         ...preVal,
         ...curVal.componentList
