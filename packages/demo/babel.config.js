@@ -3,8 +3,13 @@ module.exports = {
         // '@babel/plugin-proposal-export-default-from'
     ],
     presets: [
-        ['@vue/cli-plugin-babel/preset', {
-            useBuiltIns: false
-        }]
+        [
+            '@lljj/babel-preset-app',
+            {
+                useBuiltIns: false,
+                regenerator: true,
+                helpers: true
+            }
+        ]
     ]
 };
