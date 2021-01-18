@@ -1,3 +1,3 @@
 module.exports = {
-    presets: ['@lljj/babel-preset-app']
+    presets: ['@lljj/babel-preset']
 };

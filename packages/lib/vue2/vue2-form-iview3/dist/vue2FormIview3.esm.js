@@ -1,6 +1,216 @@
 /** @license @lljj/vue2-form-iview3 (c) 2020-2021 Liu.Jun License: Apache-2.0 */
 import Vue from 'vue';
 
+function _typeof(obj) {
+  "@babel/helpers - typeof";
+
+  if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") {
+    _typeof = function (obj) {
+      return typeof obj;
+    };
+  } else {
+    _typeof = function (obj) {
+      return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
+    };
+  }
+
+  return _typeof(obj);
+}
+
+function _defineProperty(obj, key, value) {
+  if (key in obj) {
+    Object.defineProperty(obj, key, {
+      value: value,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
+  } else {
+    obj[key] = value;
+  }
+
+  return obj;
+}
+
+function _extends() {
+  _extends = Object.assign || function (target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var source = arguments[i];
+
+      for (var key in source) {
+        if (Object.prototype.hasOwnProperty.call(source, key)) {
+          target[key] = source[key];
+        }
+      }
+    }
+
+    return target;
+  };
+
+  return _extends.apply(this, arguments);
+}
+
+function ownKeys(object, enumerableOnly) {
+  var keys = Object.keys(object);
+
+  if (Object.getOwnPropertySymbols) {
+    var symbols = Object.getOwnPropertySymbols(object);
+    if (enumerableOnly) symbols = symbols.filter(function (sym) {
+      return Object.getOwnPropertyDescriptor(object, sym).enumerable;
+    });
+    keys.push.apply(keys, symbols);
+  }
+
+  return keys;
+}
+
+function _objectSpread2(target) {
+  for (var i = 1; i < arguments.length; i++) {
+    var source = arguments[i] != null ? arguments[i] : {};
+
+    if (i % 2) {
+      ownKeys(Object(source), true).forEach(function (key) {
+        _defineProperty(target, key, source[key]);
+      });
+    } else if (Object.getOwnPropertyDescriptors) {
+      Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));
+    } else {
+      ownKeys(Object(source)).forEach(function (key) {
+        Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
+      });
+    }
+  }
+
+  return target;
+}
+
+function _objectWithoutPropertiesLoose(source, excluded) {
+  if (source == null) return {};
+  var target = {};
+  var sourceKeys = Object.keys(source);
+  var key, i;
+
+  for (i = 0; i < sourceKeys.length; i++) {
+    key = sourceKeys[i];
+    if (excluded.indexOf(key) >= 0) continue;
+    target[key] = source[key];
+  }
+
+  return target;
+}
+
+function _objectWithoutProperties(source, excluded) {
+  if (source == null) return {};
+
+  var target = _objectWithoutPropertiesLoose(source, excluded);
+
+  var key, i;
+
+  if (Object.getOwnPropertySymbols) {
+    var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
+
+    for (i = 0; i < sourceSymbolKeys.length; i++) {
+      key = sourceSymbolKeys[i];
+      if (excluded.indexOf(key) >= 0) continue;
+      if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
+      target[key] = source[key];
+    }
+  }
+
+  return target;
+}
+
+function _slicedToArray(arr, i) {
+  return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
+}
+
+function _toConsumableArray(arr) {
+  return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread();
+}
+
+function _arrayWithoutHoles(arr) {
+  if (Array.isArray(arr)) return _arrayLikeToArray(arr);
+}
+
+function _arrayWithHoles(arr) {
+  if (Array.isArray(arr)) return arr;
+}
+
+function _iterableToArray(iter) {
+  if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter);
+}
+
+function _iterableToArrayLimit(arr, i) {
+  if (typeof Symbol === "undefined" || !(Symbol.iterator in Object(arr))) return;
+  var _arr = [];
+  var _n = true;
+  var _d = false;
+  var _e = undefined;
+
+  try {
+    for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {
+      _arr.push(_s.value);
+
+      if (i && _arr.length === i) break;
+    }
+  } catch (err) {
+    _d = true;
+    _e = err;
+  } finally {
+    try {
+      if (!_n && _i["return"] != null) _i["return"]();
+    } finally {
+      if (_d) throw _e;
+    }
+  }
+
+  return _arr;
+}
+
+function _unsupportedIterableToArray(o, minLen) {
+  if (!o) return;
+  if (typeof o === "string") return _arrayLikeToArray(o, minLen);
+  var n = Object.prototype.toString.call(o).slice(8, -1);
+  if (n === "Object" && o.constructor) n = o.constructor.name;
+  if (n === "Map" || n === "Set") return Array.from(o);
+  if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
+}
+
+function _arrayLikeToArray(arr, len) {
+  if (len == null || len > arr.length) len = arr.length;
+
+  for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
+
+  return arr2;
+}
+
+function _nonIterableSpread() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+
+function _toPrimitive(input, hint) {
+  if (typeof input !== "object" || input === null) return input;
+  var prim = input[Symbol.toPrimitive];
+
+  if (prim !== undefined) {
+    var res = prim.call(input, hint || "default");
+    if (typeof res !== "object") return res;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+
+  return (hint === "string" ? String : Number)(input);
+}
+
+function _toPropertyKey(arg) {
+  var key = _toPrimitive(arg, "string");
+
+  return typeof key === "symbol" ? key : String(key);
+}
+
 /**
  * Created by Liu.Jun on 2020/4/17 17:05.
  */
@@ -14,7 +224,7 @@ function isArguments(object) {
 } // 定义的数据推导出schema 类型
 
 
-const guessType = function guessType(value) {
+var guessType = function guessType(value) {
   if (Array.isArray(value)) {
     return 'array';
   }
@@ -35,7 +245,7 @@ const guessType = function guessType(value) {
     return 'number';
   }
 
-  if (typeof value === 'object') {
+  if (_typeof(value) === 'object') {
     return 'object';
   } // Default to string if we can't figure it out
 
@@ -43,13 +253,14 @@ const guessType = function guessType(value) {
   return 'string';
 };
 
-function mergeObjects(obj1, obj2, concatArrays = false) {
+function mergeObjects(obj1, obj2) {
+  var concatArrays = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
   // Recursively merge deeply nested objects.
-  const preAcc = Object.assign({}, obj1); // Prevent mutation of source object.
+  var preAcc = Object.assign({}, obj1); // Prevent mutation of source object.
 
-  return Object.keys(obj2).reduce((acc, key) => {
-    const left = obj1 ? obj1[key] : {};
-    const right = obj2[key];
+  return Object.keys(obj2).reduce(function (acc, key) {
+    var left = obj1 ? obj1[key] : {};
+    var right = obj2[key];
 
     if (obj1 && obj1.hasOwnProperty(key) && isObject(right)) {
       acc[key] = mergeObjects(left, right, concatArrays);
@@ -64,9 +275,7 @@ function mergeObjects(obj1, obj2, concatArrays = false) {
 } // 获取给定 schema 类型。
 
 function getSchemaType(schema) {
-  const {
-    type
-  } = schema; // 通过const 申明的常量 做类型推断
+  var type = schema.type; // 通过const 申明的常量 做类型推断
 
   if (!type && schema.const) {
     return guessType(schema.const);
@@ -88,13 +297,18 @@ function getSchemaType(schema) {
   }
 
   if (type instanceof Array && type.length === 2 && type.includes('null')) {
-    return type.find(curType => curType !== 'null');
+    return type.find(function (curType) {
+      return curType !== 'null';
+    });
   }
 
   return type;
 } // 深度相等对比
 
-function deepEquals(a, b, ca = [], cb = []) {
+function deepEquals(a, b) {
+  var ca = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
+  var cb = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : [];
+
   // Partially extracted from node-deeper and adapted to exclude comparison
   // checks for functions.
   // https://github.com/othiym23/node-deeper
@@ -108,7 +322,7 @@ function deepEquals(a, b, ca = [], cb = []) {
     return true;
   }
 
-  if (typeof a !== 'object' || typeof b !== 'object') {
+  if (_typeof(a) !== 'object' || _typeof(b) !== 'object') {
     return false;
   }
 
@@ -129,7 +343,7 @@ function deepEquals(a, b, ca = [], cb = []) {
       return false;
     }
 
-    const slice = Array.prototype.slice;
+    var slice = Array.prototype.slice;
     return deepEquals(slice.call(a), slice.call(b), ca, cb);
   }
 
@@ -137,8 +351,8 @@ function deepEquals(a, b, ca = [], cb = []) {
     return false;
   }
 
-  const ka = Object.keys(a);
-  const kb = Object.keys(b); // don't bother with stack acrobatics if there's nothing there
+  var ka = Object.keys(a);
+  var kb = Object.keys(b); // don't bother with stack acrobatics if there's nothing there
 
   if (ka.length === 0 && kb.length === 0) {
     return true;
@@ -148,7 +362,7 @@ function deepEquals(a, b, ca = [], cb = []) {
     return false;
   }
 
-  let cal = ca.length; // eslint-disable-next-line no-plusplus
+  var cal = ca.length; // eslint-disable-next-line no-plusplus
 
   while (cal--) {
     if (ca[cal] === a) {
@@ -161,15 +375,15 @@ function deepEquals(a, b, ca = [], cb = []) {
   ka.sort();
   kb.sort(); // eslint-disable-next-line no-plusplus
 
-  for (let j = ka.length - 1; j >= 0; j--) {
+  for (var j = ka.length - 1; j >= 0; j--) {
     if (ka[j] !== kb[j]) {
       return false;
     }
   }
 
-  let key; // eslint-disable-next-line no-plusplus
+  var key; // eslint-disable-next-line no-plusplus
 
-  for (let k = ka.length - 1; k >= 0; k--) {
+  for (var k = ka.length - 1; k >= 0; k--) {
     key = ka[k];
 
     if (!deepEquals(a[key], b[key], ca, cb)) {
@@ -182,11 +396,11 @@ function deepEquals(a, b, ca = [], cb = []) {
   return true;
 } // 只保证同时生成不重复
 
-const genId = function genIdFn() {
-  let preKey = `${+new Date()}`;
-  let key = 0;
-  return () => {
-    const curTimestamp = `${+new Date()}`;
+var genId = function genIdFn() {
+  var preKey = "".concat(+new Date());
+  var key = 0;
+  return function () {
+    var curTimestamp = "".concat(+new Date());
 
     if (curTimestamp === preKey) {
       key += 1;
@@ -196,12 +410,12 @@ const genId = function genIdFn() {
     }
 
     preKey = curTimestamp;
-    return `${preKey}x${key}`;
+    return "".concat(preKey, "x").concat(key);
   };
 }(); // 空对象
 
 function isEmptyObject(obj) {
-  for (const key in obj) {
+  for (var key in obj) {
     if (Object.prototype.hasOwnProperty.call(obj, key)) {
       return false;
     }
@@ -211,8 +425,12 @@ function isEmptyObject(obj) {
 } // 过滤和转换对象的key
 
 function filterObject(obj, filterFn) {
-  return Object.entries(obj).reduce((preVal, [key, value]) => {
-    const newKey = filterFn(key, value);
+  return Object.entries(obj).reduce(function (preVal, _ref) {
+    var _ref2 = _slicedToArray(_ref, 2),
+        key = _ref2[0],
+        value = _ref2[1];
+
+    var newKey = filterFn(key, value);
 
     if (undefined !== newKey) {
       preVal[newKey] = value;
@@ -224,7 +442,9 @@ function filterObject(obj, filterFn) {
 
 function lowerCase(str) {
   if (undefined === str) return str;
-  return String(str).replace(/^./, s => s.toLocaleLowerCase());
+  return String(str).replace(/^./, function (s) {
+    return s.toLocaleLowerCase();
+  });
 } // 最大公约数
 
 function gcd(a, b) {
@@ -238,9 +458,9 @@ function scm(a, b) {
 
 // $ref 引用
 function getPathVal(obj, pathStr) {
-  const pathArr = pathStr.split('/');
+  var pathArr = pathStr.split('/');
 
-  for (let i = 0; i < pathArr.length; i += 1) {
+  for (var i = 0; i < pathArr.length; i += 1) {
     if (obj === undefined) return undefined;
     obj = pathArr[i] === '' ? obj : obj[pathArr[i]];
   }
@@ -249,20 +469,21 @@ function getPathVal(obj, pathStr) {
 } // 找到ref引用的schema
 
 
-function findSchemaDefinition($ref, rootSchema = {}) {
-  const origRef = $ref;
+function findSchemaDefinition($ref) {
+  var rootSchema = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var origRef = $ref;
 
   if ($ref.startsWith('#')) {
     // Decode URI fragment representation.
     $ref = decodeURIComponent($ref.substring(1));
   } else {
-    throw new Error(`Could not find a definition for ${origRef}.`);
+    throw new Error("Could not find a definition for ".concat(origRef, "."));
   }
 
-  const current = getPathVal(rootSchema, $ref);
+  var current = getPathVal(rootSchema, $ref);
 
   if (current === undefined) {
-    throw new Error(`Could not find a definition for ${origRef}.`);
+    throw new Error("Could not find a definition for ".concat(origRef, "."));
   }
 
   if (current.hasOwnProperty('$ref')) {
@@ -6682,14 +6903,14 @@ var jsonSchemaDraft07 = {
 };
 
 var jsonSchemaDraft07$1 = /*#__PURE__*/Object.freeze({
-    __proto__: null,
-    $schema: $schema,
-    $id: $id,
-    title: title,
-    definitions: definitions,
-    type: type,
-    properties: properties$1,
-    'default': jsonSchemaDraft07
+  __proto__: null,
+  $schema: $schema,
+  $id: $id,
+  title: title,
+  definitions: definitions,
+  type: type,
+  properties: properties$1,
+  'default': jsonSchemaDraft07
 });
 
 var require$$2 = getCjsExportFromNamespace(jsonSchemaDraft07$1);
@@ -6905,15 +7126,15 @@ var data$1 = {
 };
 
 var data$2 = /*#__PURE__*/Object.freeze({
-    __proto__: null,
-    $schema: $schema$1,
-    $id: $id$1,
-    description: description,
-    type: type$1,
-    required: required$1,
-    properties: properties$2,
-    additionalProperties: additionalProperties,
-    'default': data$1
+  __proto__: null,
+  $schema: $schema$1,
+  $id: $id$1,
+  description: description,
+  type: type$1,
+  required: required$1,
+  properties: properties$2,
+  additionalProperties: additionalProperties,
+  'default': data$1
 });
 
 var require$$1 = getCjsExportFromNamespace(data$2);
@@ -7417,21 +7638,21 @@ function noop() {}
 function localizeZh(errors) {
   if (!(errors && errors.length)) return;
 
-  for (let i = 0; i < errors.length; i += 1) {
-    const e = errors[i];
-    let out;
-    let n;
-    let cond;
+  for (var i = 0; i < errors.length; i += 1) {
+    var e = errors[i];
+    var out = void 0;
+    var n = void 0;
+    var cond = void 0;
 
     switch (e.keyword) {
       case '$ref':
-        out = `无法找到引用${e.params.ref}`;
+        out = "\u65E0\u6CD5\u627E\u5230\u5F15\u7528".concat(e.params.ref);
         break;
 
       case 'additionalItems':
         out = '';
         n = e.params.limit;
-        out += `不允许超过${n}个元素`;
+        out += "\u4E0D\u5141\u8BB8\u8D85\u8FC7".concat(n, "\u4E2A\u5143\u7D20");
         break;
 
       case 'additionalProperties':
@@ -7451,13 +7672,13 @@ function localizeZh(errors) {
         break;
 
       case 'custom':
-        out = `应当通过 "${e.keyword} 关键词校验"`;
+        out = "\u5E94\u5F53\u901A\u8FC7 \"".concat(e.keyword, " \u5173\u952E\u8BCD\u6821\u9A8C\"");
         break;
 
       case 'dependencies':
         out = '';
         n = e.params.depsCount;
-        out += `应当拥有属性${e.params.property}的依赖属性${e.params.deps}`;
+        out += "\u5E94\u5F53\u62E5\u6709\u5C5E\u6027".concat(e.params.property, "\u7684\u4F9D\u8D56\u5C5E\u6027").concat(e.params.deps);
         break;
 
       case 'enum':
@@ -7466,14 +7687,14 @@ function localizeZh(errors) {
 
       case 'exclusiveMaximum':
         out = '';
-        cond = `${e.params.comparison} ${e.params.limit}`;
-        out += `应当为 ${cond}`;
+        cond = "".concat(e.params.comparison, " ").concat(e.params.limit);
+        out += "\u5E94\u5F53\u4E3A ".concat(cond);
         break;
 
       case 'exclusiveMinimum':
         out = '';
-        cond = `${e.params.comparison} ${e.params.limit}`;
-        out += `应当为 ${cond}`;
+        cond = "".concat(e.params.comparison, " ").concat(e.params.limit);
+        out += "\u5E94\u5F53\u4E3A ".concat(cond);
         break;
 
       case 'false schema':
@@ -7481,7 +7702,7 @@ function localizeZh(errors) {
         break;
 
       case 'format':
-        out = `应当匹配格式 "${e.params.format}"`;
+        out = "\u5E94\u5F53\u5339\u914D\u683C\u5F0F \"".concat(e.params.format, "\"");
         break;
 
       case 'formatExclusiveMaximum':
@@ -7494,70 +7715,70 @@ function localizeZh(errors) {
 
       case 'formatMaximum':
         out = '';
-        cond = `${e.params.comparison} ${e.params.limit}`;
-        out += `应当是 ${cond}`;
+        cond = "".concat(e.params.comparison, " ").concat(e.params.limit);
+        out += "\u5E94\u5F53\u662F ".concat(cond);
         break;
 
       case 'formatMinimum':
         out = '';
-        cond = `${e.params.comparison} ${e.params.limit}`;
-        out += `应当是 ${cond}`;
+        cond = "".concat(e.params.comparison, " ").concat(e.params.limit);
+        out += "\u5E94\u5F53\u662F ".concat(cond);
         break;
 
       case 'if':
-        out = `应当匹配模式 "${e.params.failingKeyword}" `;
+        out = "\u5E94\u5F53\u5339\u914D\u6A21\u5F0F \"".concat(e.params.failingKeyword, "\" ");
         break;
 
       case 'maximum':
         out = '';
-        cond = `${e.params.comparison} ${e.params.limit}`;
-        out += `应当为 ${cond}`;
+        cond = "".concat(e.params.comparison, " ").concat(e.params.limit);
+        out += "\u5E94\u5F53\u4E3A ".concat(cond);
         break;
 
       case 'maxItems':
         out = '';
         n = e.params.limit;
-        out += `不应多于 ${n} 个项`;
+        out += "\u4E0D\u5E94\u591A\u4E8E ".concat(n, " \u4E2A\u9879");
         break;
 
       case 'maxLength':
         out = '';
         n = e.params.limit;
-        out += `不应多于 ${n} 个字符`;
+        out += "\u4E0D\u5E94\u591A\u4E8E ".concat(n, " \u4E2A\u5B57\u7B26");
         break;
 
       case 'maxProperties':
         out = '';
         n = e.params.limit;
-        out += `不应有多于 ${n} 个属性`;
+        out += "\u4E0D\u5E94\u6709\u591A\u4E8E ".concat(n, " \u4E2A\u5C5E\u6027");
         break;
 
       case 'minimum':
         out = '';
-        cond = `${e.params.comparison} ${e.params.limit}`;
-        out += `应当为 ${cond}`;
+        cond = "".concat(e.params.comparison, " ").concat(e.params.limit);
+        out += "\u5E94\u5F53\u4E3A ".concat(cond);
         break;
 
       case 'minItems':
         out = '';
         n = e.params.limit;
-        out += `不应少于 ${n} 个项`;
+        out += "\u4E0D\u5E94\u5C11\u4E8E ".concat(n, " \u4E2A\u9879");
         break;
 
       case 'minLength':
         out = '';
         n = e.params.limit;
-        out += `不应少于 ${n} 个字符`;
+        out += "\u4E0D\u5E94\u5C11\u4E8E ".concat(n, " \u4E2A\u5B57\u7B26");
         break;
 
       case 'minProperties':
         out = '';
         n = e.params.limit;
-        out += `不应有少于 ${n} 个属性`;
+        out += "\u4E0D\u5E94\u6709\u5C11\u4E8E ".concat(n, " \u4E2A\u5C5E\u6027");
         break;
 
       case 'multipleOf':
-        out = `应当是 ${e.params.multipleOf} 的整数倍`;
+        out = "\u5E94\u5F53\u662F ".concat(e.params.multipleOf, " \u7684\u6574\u6570\u500D");
         break;
 
       case 'not':
@@ -7569,31 +7790,31 @@ function localizeZh(errors) {
         break;
 
       case 'pattern':
-        out = `应当匹配模式 "${e.params.pattern}"`;
+        out = "\u5E94\u5F53\u5339\u914D\u6A21\u5F0F \"".concat(e.params.pattern, "\"");
         break;
 
       case 'patternRequired':
-        out = `应当有属性匹配模式 ${e.params.missingPattern}`;
+        out = "\u5E94\u5F53\u6709\u5C5E\u6027\u5339\u914D\u6A21\u5F0F ".concat(e.params.missingPattern);
         break;
 
       case 'propertyNames':
-        out = `属性名 '${e.params.propertyName}' 无效`;
+        out = "\u5C5E\u6027\u540D '".concat(e.params.propertyName, "' \u65E0\u6548");
         break;
 
       case 'required':
-        out = `应当有必需属性 ${e.params.missingProperty}`;
+        out = "\u5E94\u5F53\u6709\u5FC5\u9700\u5C5E\u6027 ".concat(e.params.missingProperty);
         break;
 
       case 'switch':
-        out = `由于 ${e.params.caseIndex} 失败，未通过 "switch" 校验, `;
+        out = "\u7531\u4E8E ".concat(e.params.caseIndex, " \u5931\u8D25\uFF0C\u672A\u901A\u8FC7 \"switch\" \u6821\u9A8C, ");
         break;
 
       case 'type':
-        out = `应当是 ${e.params.type} 类型`;
+        out = "\u5E94\u5F53\u662F ".concat(e.params.type, " \u7C7B\u578B");
         break;
 
       case 'uniqueItems':
-        out = `不应当含有重复项 (第 ${e.params.j} 项与第 ${e.params.i} 项是重复的)`;
+        out = "\u4E0D\u5E94\u5F53\u542B\u6709\u91CD\u590D\u9879 (\u7B2C ".concat(e.params.j, " \u9879\u4E0E\u7B2C ").concat(e.params.i, " \u9879\u662F\u91CD\u590D\u7684)");
         break;
 
       default:
@@ -7610,15 +7831,12 @@ function localizeZh(errors) {
  */
 var i18n = {
   $$currentLocalizeFn: localizeZh,
-
-  getCurrentLocalize() {
+  getCurrentLocalize: function getCurrentLocalize() {
     return this.$$currentLocalizeFn;
   },
-
-  useLocal(fn) {
+  useLocal: function useLocal(fn) {
     this.$$currentLocalizeFn = fn;
   }
-
 };
 
 /**
@@ -7627,16 +7845,16 @@ var i18n = {
 // 通过 index 上移
 function moveUpAt(target, index) {
   if (index === 0) return false;
-  const item = target[index];
-  const newItems = [item, target[index - 1]];
-  return target.splice(index - 1, 2, ...newItems);
+  var item = target[index];
+  var newItems = [item, target[index - 1]];
+  return target.splice.apply(target, [index - 1, 2].concat(newItems));
 } // 通过 index 下移动
 
 function moveDownAt(target, index) {
   if (index === target.length - 1) return false;
-  const item = target[index];
-  const newItems = [target[index + 1], item];
-  return target.splice(index, 2, ...newItems);
+  var item = target[index];
+  var newItems = [target[index + 1], item];
+  return target.splice.apply(target, [index, 2].concat(newItems));
 } // 移除
 
 function removeAt(target, index) {
@@ -7647,8 +7865,10 @@ function removeAt(target, index) {
 function fillObj(target, data) {
   // 简单复制 异常直接抛错
   try {
-    if (typeof data === 'object') {
-      return target.fill(null).map(() => JSON.parse(JSON.stringify(data)));
+    if (_typeof(data) === 'object') {
+      return target.fill(null).map(function () {
+        return JSON.parse(JSON.stringify(data));
+      });
     }
   } catch (e) {// nothing ...
   } // 默认返回一个 undefined
@@ -7658,27 +7878,18 @@ function fillObj(target, data) {
 } // 切割分为多个数组
 
 function cutOff(target, cutOffPointIndex) {
-  return target.reduce((preVal, curVal, curIndex) => {
+  return target.reduce(function (preVal, curVal, curIndex) {
     preVal[curIndex > cutOffPointIndex ? 1 : 0].push(curVal);
     return preVal;
   }, [[], []]);
 } // 数组交集
 
 function intersection(arr1, arr2) {
-  return arr1.filter(item => arr2.includes(item));
+  return arr1.filter(function (item) {
+    return arr2.includes(item);
+  });
 }
 
-/**
- * @param schema
- * @param rootSchema
- * @param formData
- * @returns {{properties: *}|{}|{properties: *}|{}|{properties: *}|{additionalProperties}|*|{}|{allOf}}
- * 源码来自：react-jsonschema-form
- * 做了细节和模块调整
- * 重写了allOf实现逻辑（解决使用allOf必须根节点同时存在，以及对json-schema-merge-allof依赖包过大）
- * 移除对lodash 、json-schema-merge-allof、jsonpointer 等依赖重新实现
- * https://github.com/rjsf-team/react-jsonschema-form/blob/master/packages/core/src/utils.js#L621
- */
 // 自动添加分割线
 // export const ADDITIONAL_PROPERTY_FLAG = '__additional_property';
 // resolve Schema - dependencies
@@ -7855,32 +8066,33 @@ function withExactlyOneSubschema(
 
 function resolveReference(schema, rootSchema, formData) {
   // Retrieve the referenced schema definition.
-  const $refSchema = findSchemaDefinition(schema.$ref, rootSchema); // Drop the $ref property of the source schema.
+  var $refSchema = findSchemaDefinition(schema.$ref, rootSchema); // Drop the $ref property of the source schema.
   // eslint-disable-next-line no-unused-vars
 
-  const {
-    $ref,
-    ...localSchema
-  } = schema; // Update referenced schema definition with local schema properties.
+  var $ref = schema.$ref,
+      localSchema = _objectWithoutProperties(schema, ["$ref"]); // Update referenced schema definition with local schema properties.
 
-  return retrieveSchema({ ...$refSchema,
-    ...localSchema
-  }, rootSchema, formData);
+
+  return retrieveSchema(_objectSpread2(_objectSpread2({}, $refSchema), localSchema), rootSchema, formData);
 } // 深度递归合并 合并allOf的每2项
 
 
-function mergeSchemaAllOf(...args) {
-  if (args.length < 2) return args[0];
-  let preVal = {};
-  const copyArgs = [...args];
+function mergeSchemaAllOf() {
+  for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+    args[_key] = arguments[_key];
+  }
 
-  while (copyArgs.length >= 2) {
-    const obj1 = isObject(copyArgs[0]) ? copyArgs[0] : {};
-    const obj2 = isObject(copyArgs[1]) ? copyArgs[1] : {};
+  if (args.length < 2) return args[0];
+  var preVal = {};
+  var copyArgs = [].concat(args);
+
+  var _loop = function _loop() {
+    var obj1 = isObject(copyArgs[0]) ? copyArgs[0] : {};
+    var obj2 = isObject(copyArgs[1]) ? copyArgs[1] : {};
     preVal = Object.assign({}, obj1);
-    Object.keys(obj2).reduce((acc, key) => {
-      const left = obj1[key];
-      const right = obj2[key]; // 左右一边为object
+    Object.keys(obj2).reduce(function (acc, key) {
+      var left = obj1[key];
+      var right = obj2[key]; // 左右一边为object
 
       if (isObject(left) || isObject(right)) {
         // 两边同时为object
@@ -7888,7 +8100,10 @@ function mergeSchemaAllOf(...args) {
           acc[key] = mergeSchemaAllOf(left, right);
         } else {
           // 其中一边为 object
-          const [objTypeData, baseTypeData] = isObject(left) ? [left, right] : [right, left];
+          var _ref = isObject(left) ? [left, right] : [right, left],
+              _ref2 = _slicedToArray(_ref, 2),
+              objTypeData = _ref2[0],
+              baseTypeData = _ref2[1];
 
           if (key === 'additionalProperties') {
             // 适配类型： 一边配置了对象一边没配置或者true false
@@ -7913,7 +8128,7 @@ function mergeSchemaAllOf(...args) {
           } // 交集
 
 
-          const intersectionArray = intersection([].concat(left), [].concat(right)); // 没有交集
+          var intersectionArray = intersection([].concat(left), [].concat(right)); // 没有交集
 
           if (intersectionArray.length <= 0) {
             throw new Error('无法合并如上数据');
@@ -7928,16 +8143,20 @@ function mergeSchemaAllOf(...args) {
         } else {
           // 其中一边为 Array
           // 查找包含关系
-          const [arrayTypeData, baseTypeData] = Array.isArray(left) ? [left, right] : [right, left]; // 空值直接合并另一边
+          var _ref3 = Array.isArray(left) ? [left, right] : [right, left],
+              _ref4 = _slicedToArray(_ref3, 2),
+              arrayTypeData = _ref4[0],
+              _baseTypeData = _ref4[1]; // 空值直接合并另一边
 
-          if (baseTypeData === undefined) {
+
+          if (_baseTypeData === undefined) {
             acc[key] = arrayTypeData;
           } else {
-            if (!arrayTypeData.includes(baseTypeData)) {
+            if (!arrayTypeData.includes(_baseTypeData)) {
               throw new Error('无法合并如下数据');
             }
 
-            acc[key] = baseTypeData;
+            acc[key] = _baseTypeData;
           }
         }
       } else if (left !== undefined && right !== undefined) {
@@ -7965,6 +8184,10 @@ function mergeSchemaAllOf(...args) {
     }, preVal); // 先进先出
 
     copyArgs.splice(0, 2, preVal);
+  };
+
+  while (copyArgs.length >= 2) {
+    _loop();
   }
 
   return preVal;
@@ -7973,28 +8196,31 @@ function mergeSchemaAllOf(...args) {
 
 function resolveAllOf(schema, rootSchema, formData) {
   // allOf item中可能存在 $ref
-  const resolvedAllOfRefSchema = { ...schema,
-    allOf: schema.allOf.map(allOfItem => retrieveSchema(allOfItem, rootSchema, formData))
-  };
+  var resolvedAllOfRefSchema = _objectSpread2(_objectSpread2({}, schema), {}, {
+    allOf: schema.allOf.map(function (allOfItem) {
+      return retrieveSchema(allOfItem, rootSchema, formData);
+    })
+  });
 
   try {
-    const {
-      allOf,
-      ...originProperties
-    } = resolvedAllOfRefSchema;
-    return mergeSchemaAllOf(originProperties, ...allOf);
-  } catch (e) {
-    console.warn(`无法合并allOf，丢弃allOf配置继续渲染: \n${e}`); // eslint-disable-next-line no-unused-vars
+    var allOf = resolvedAllOfRefSchema.allOf,
+        originProperties = _objectWithoutProperties(resolvedAllOfRefSchema, ["allOf"]);
 
-    const {
-      allOf: errAllOf,
-      ...resolvedSchemaWithoutAllOf
-    } = resolvedAllOfRefSchema;
+    return mergeSchemaAllOf.apply(void 0, [originProperties].concat(_toConsumableArray(allOf)));
+  } catch (e) {
+    console.warn("\u65E0\u6CD5\u5408\u5E76allOf\uFF0C\u4E22\u5F03allOf\u914D\u7F6E\u7EE7\u7EED\u6E32\u67D3: \n".concat(e)); // eslint-disable-next-line no-unused-vars
+
+    var errAllOf = resolvedAllOfRefSchema.allOf,
+        resolvedSchemaWithoutAllOf = _objectWithoutProperties(resolvedAllOfRefSchema, ["allOf"]);
+
     return resolvedSchemaWithoutAllOf;
   }
 } // resolve Schema
 
-function resolveSchema$1(schema, rootSchema = {}, formData = {}) {
+function resolveSchema$1(schema) {
+  var rootSchema = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var formData = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+
   // allOf 、$ref、dependencies 可能被同时配置
   // allOf
   if (schema.hasOwnProperty('allOf')) {
@@ -8072,7 +8298,10 @@ function resolveSchema$1(schema, rootSchema = {}, formData = {}) {
 // 索引当前节点
 
 
-function retrieveSchema(schema, rootSchema = {}, formData = {}) {
+function retrieveSchema(schema) {
+  var rootSchema = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var formData = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+
   if (!isObject(schema)) {
     return {};
   }
@@ -8084,11 +8313,11 @@ function retrieveSchema(schema, rootSchema = {}, formData = {}) {
  * Created by Liu.Jun on 2020/4/25 14:45.
  */
 
-const pathSeparator = '.'; // nodePath 转css类名
+var pathSeparator = '.'; // nodePath 转css类名
 
 function nodePath2ClassName(path) {
-  const rootPathName = '__pathRoot';
-  return path ? `${rootPathName}.${path}`.replace(/\./g, '_') : rootPathName;
+  var rootPathName = '__pathRoot';
+  return path ? "".concat(rootPathName, ".").concat(path).replace(/\./g, '_') : rootPathName;
 } // 是否为根节点
 
 function isRootNodePath(path) {
@@ -8105,9 +8334,9 @@ function deletePathVal(vueData, name) {
 
 function setPathVal(obj, path, value) {
   // Vue.set ?
-  const pathArr = path.split(pathSeparator);
+  var pathArr = path.split(pathSeparator);
 
-  for (let i = 0; i < pathArr.length; i += 1) {
+  for (var i = 0; i < pathArr.length; i += 1) {
     if (pathArr.length - i < 2) {
       // 倒数第一个数据
       // obj[pathArr[pathArr.length - 1]] = value;
@@ -8119,10 +8348,11 @@ function setPathVal(obj, path, value) {
   }
 } // 获取当前path值
 
-function getPathVal$1(obj, path, leftDeviation = 0) {
-  const pathArr = path.split(pathSeparator);
+function getPathVal$1(obj, path) {
+  var leftDeviation = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
+  var pathArr = path.split(pathSeparator);
 
-  for (let i = 0; i < pathArr.length - leftDeviation; i += 1) {
+  for (var i = 0; i < pathArr.length - leftDeviation; i += 1) {
     // 错误路径或者undefined中断查找
     if (obj === undefined) return undefined;
     obj = pathArr[i] === '' ? obj : obj[pathArr[i]];
@@ -8136,19 +8366,19 @@ function path2prop(path) {
 }
 
 var vueUtils = /*#__PURE__*/Object.freeze({
-    __proto__: null,
-    nodePath2ClassName: nodePath2ClassName,
-    isRootNodePath: isRootNodePath,
-    computedCurPath: computedCurPath,
-    deletePathVal: deletePathVal,
-    setPathVal: setPathVal,
-    getPathVal: getPathVal$1,
-    path2prop: path2prop
+  __proto__: null,
+  nodePath2ClassName: nodePath2ClassName,
+  isRootNodePath: isRootNodePath,
+  computedCurPath: computedCurPath,
+  deletePathVal: deletePathVal,
+  setPathVal: setPathVal,
+  getPathVal: getPathVal$1,
+  path2prop: path2prop
 });
 
 // 这里打破 JSON Schema 规范
 
-const regExpression = /{{(.*)}}/;
+var regExpression = /{{(.*)}}/;
 
 function handleExpression(rootFormData, curNodePath, expression, fallBack) {
   // 未配置
@@ -8157,13 +8387,13 @@ function handleExpression(rootFormData, curNodePath, expression, fallBack) {
   } // 配置了 mustache 表达式
 
 
-  const matchExpression = regExpression.exec(expression);
+  var matchExpression = regExpression.exec(expression);
   regExpression.lastIndex = 0; // 重置索引
 
   if (matchExpression) {
-    const code = matchExpression[1].trim(); // eslint-disable-next-line no-new-func
+    var code = matchExpression[1].trim(); // eslint-disable-next-line no-new-func
 
-    const fn = new Function('parentFormData', 'rootFormData', `return ${code}`);
+    var fn = new Function('parentFormData', 'rootFormData', "return ".concat(code));
     return fn(getPathVal$1(rootFormData, curNodePath, 1), rootFormData);
   } // 回退
 
@@ -8171,34 +8401,39 @@ function handleExpression(rootFormData, curNodePath, expression, fallBack) {
   return fallBack();
 }
 
-function replaceArrayIndex({
-  schema,
-  uiSchema
-} = {}, index) {
-  const itemUiOptions = getUiOptions({
-    schema,
-    uiSchema,
+function replaceArrayIndex() {
+  var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+      schema = _ref.schema,
+      uiSchema = _ref.uiSchema;
+
+  var index = arguments.length > 1 ? arguments[1] : undefined;
+  var itemUiOptions = getUiOptions({
+    schema: schema,
+    uiSchema: uiSchema,
     containsSpec: false
   });
-  return ['title', 'description'].reduce((preVal, curItem) => {
+  return ['title', 'description'].reduce(function (preVal, curItem) {
     if (itemUiOptions[curItem]) {
-      preVal[`ui:${curItem}`] = String(itemUiOptions[curItem]).replace(/\$index/g, index + 1);
+      preVal["ui:".concat(curItem)] = String(itemUiOptions[curItem]).replace(/\$index/g, index + 1);
     }
 
     return preVal;
   }, {});
 } // 是否为 hidden Widget
 
-function isHiddenWidget({
-  schema = {},
-  uiSchema = {},
-  curNodePath = '',
-  rootFormData = {}
-}) {
-  const widget = uiSchema['ui:widget'] || schema['ui:widget'];
-  const hiddenExpression = uiSchema['ui:hidden'] || schema['ui:hidden']; // 支持配置 ui:hidden 表达式
+function isHiddenWidget(_ref2) {
+  var _ref2$schema = _ref2.schema,
+      schema = _ref2$schema === void 0 ? {} : _ref2$schema,
+      _ref2$uiSchema = _ref2.uiSchema,
+      uiSchema = _ref2$uiSchema === void 0 ? {} : _ref2$uiSchema,
+      _ref2$curNodePath = _ref2.curNodePath,
+      curNodePath = _ref2$curNodePath === void 0 ? '' : _ref2$curNodePath,
+      _ref2$rootFormData = _ref2.rootFormData,
+      rootFormData = _ref2$rootFormData === void 0 ? {} : _ref2$rootFormData;
+  var widget = uiSchema['ui:widget'] || schema['ui:widget'];
+  var hiddenExpression = uiSchema['ui:hidden'] || schema['ui:hidden']; // 支持配置 ui:hidden 表达式
 
-  return widget === 'HiddenWidget' || widget === 'hidden' || !!handleExpression(rootFormData, curNodePath, hiddenExpression, () => {
+  return widget === 'HiddenWidget' || widget === 'hidden' || !!handleExpression(rootFormData, curNodePath, hiddenExpression, function () {
     // 配置了函数 function
     if (typeof hiddenExpression === 'function') {
       return hiddenExpression(getPathVal$1(rootFormData, curNodePath, 1), rootFormData);
@@ -8209,22 +8444,23 @@ function isHiddenWidget({
   });
 } // 解析当前节点 ui field
 
-function getUiField(FIELDS_MAP, {
-  schema = {},
-  uiSchema = {}
-}) {
-  const field = schema['ui:field'] || uiSchema['ui:field']; // vue 组件，或者已注册的组件名
+function getUiField(FIELDS_MAP, _ref3) {
+  var _ref3$schema = _ref3.schema,
+      schema = _ref3$schema === void 0 ? {} : _ref3$schema,
+      _ref3$uiSchema = _ref3.uiSchema,
+      uiSchema = _ref3$uiSchema === void 0 ? {} : _ref3$uiSchema;
+  var field = schema['ui:field'] || uiSchema['ui:field']; // vue 组件，或者已注册的组件名
 
-  if (typeof field === 'function' || typeof field === 'object' || typeof field === 'string') {
+  if (typeof field === 'function' || _typeof(field) === 'object' || typeof field === 'string') {
     return {
-      field,
+      field: field,
       fieldProps: uiSchema['ui:fieldProps'] || schema['ui:fieldProps'] // 自定义field ，支持传入额外的 props
 
     };
   } // 类型默认 field
 
 
-  const fieldCtor = FIELDS_MAP[getSchemaType(schema)];
+  var fieldCtor = FIELDS_MAP[getSchemaType(schema)];
 
   if (fieldCtor) {
     return {
@@ -8241,45 +8477,48 @@ function getUiField(FIELDS_MAP, {
   } // 不支持的类型
 
 
-  throw new Error(`不支持的field类型 ${schema.type}`);
+  throw new Error("\u4E0D\u652F\u6301\u7684field\u7C7B\u578B ".concat(schema.type));
 } // 解析用户配置的 uiSchema options
 
-function getUserUiOptions({
-  schema = {},
-  uiSchema = {},
-  curNodePath,
-  // undefined 不处理 表达式
-  rootFormData = {}
-}) {
+function getUserUiOptions(_ref4) {
+  var _ref4$schema = _ref4.schema,
+      schema = _ref4$schema === void 0 ? {} : _ref4$schema,
+      _ref4$uiSchema = _ref4.uiSchema,
+      uiSchema = _ref4$uiSchema === void 0 ? {} : _ref4$uiSchema,
+      curNodePath = _ref4.curNodePath,
+      _ref4$rootFormData = _ref4.rootFormData,
+      rootFormData = _ref4$rootFormData === void 0 ? {} : _ref4$rootFormData;
   // 支持 uiSchema配置在 schema文件中
-  return Object.assign({}, ...[schema, uiSchema].map(itemSchema => Object.keys(itemSchema).reduce((options, key) => {
-    const value = itemSchema[key]; // options 内外合并
+  return Object.assign.apply(Object, [{}].concat(_toConsumableArray([schema, uiSchema].map(function (itemSchema) {
+    return Object.keys(itemSchema).reduce(function (options, key) {
+      var value = itemSchema[key]; // options 内外合并
 
-    if (key === 'ui:options' && isObject(value)) {
-      return { ...options,
-        ...value
-      };
-    }
+      if (key === 'ui:options' && isObject(value)) {
+        return _objectSpread2(_objectSpread2({}, options), value);
+      }
 
-    if (key.indexOf('ui:') === 0) {
-      // 只对 ui:xxx 配置形式支持表达式
-      return { ...options,
-        [key.substring(3)]: curNodePath === undefined ? value : handleExpression(rootFormData, curNodePath, value, () => value)
-      };
-    }
+      if (key.indexOf('ui:') === 0) {
+        // 只对 ui:xxx 配置形式支持表达式
+        return _objectSpread2(_objectSpread2({}, options), {}, _defineProperty({}, key.substring(3), curNodePath === undefined ? value : handleExpression(rootFormData, curNodePath, value, function () {
+          return value;
+        })));
+      }
 
-    return options;
-  }, {})));
+      return options;
+    }, {});
+  }))));
 } // 解析当前节点的ui options参数
 
-function getUiOptions({
-  schema = {},
-  uiSchema = {},
-  containsSpec = true,
-  curNodePath,
-  rootFormData
-}) {
-  const spec = {};
+function getUiOptions(_ref5) {
+  var _ref5$schema = _ref5.schema,
+      schema = _ref5$schema === void 0 ? {} : _ref5$schema,
+      _ref5$uiSchema = _ref5.uiSchema,
+      uiSchema = _ref5$uiSchema === void 0 ? {} : _ref5$uiSchema,
+      _ref5$containsSpec = _ref5.containsSpec,
+      containsSpec = _ref5$containsSpec === void 0 ? true : _ref5$containsSpec,
+      curNodePath = _ref5.curNodePath,
+      rootFormData = _ref5.rootFormData;
+  var spec = {};
 
   if (containsSpec) {
     if (undefined !== schema.multipleOf) {
@@ -8317,99 +8556,96 @@ function getUiOptions({
   } // 计算ui配置
 
 
-  return {
+  return _objectSpread2(_objectSpread2({
     title: schema.title,
     // 默认使用 schema 的配置
-    description: schema.description,
-    // 特殊处理部分
-    ...spec,
-    // 用户配置最高优先级
-    ...getUserUiOptions({
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData
-    })
-  };
+    description: schema.description
+  }, spec), getUserUiOptions({
+    schema: schema,
+    uiSchema: uiSchema,
+    curNodePath: curNodePath,
+    rootFormData: rootFormData
+  }));
 } // 获取当前节点的ui 配置 （options + widget）
 // 处理成 Widget 组件需要的格式
 
-function getWidgetConfig({
-  schema = {},
-  uiSchema = {},
-  curNodePath,
-  rootFormData
-}, fallback = null) {
-  const uiOptions = getUiOptions({
-    schema,
-    uiSchema,
-    curNodePath,
-    rootFormData
+function getWidgetConfig(_ref6) {
+  var _ref6$schema = _ref6.schema,
+      schema = _ref6$schema === void 0 ? {} : _ref6$schema,
+      _ref6$uiSchema = _ref6.uiSchema,
+      uiSchema = _ref6$uiSchema === void 0 ? {} : _ref6$uiSchema,
+      curNodePath = _ref6.curNodePath,
+      rootFormData = _ref6.rootFormData;
+  var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+  var uiOptions = getUiOptions({
+    schema: schema,
+    uiSchema: uiSchema,
+    curNodePath: curNodePath,
+    rootFormData: rootFormData
   }); // 没有配置 Widget ，各个Field组件根据类型判断
 
   if (!uiOptions.widget && fallback) {
     Object.assign(uiOptions, fallback({
-      schema,
-      uiSchema
+      schema: schema,
+      uiSchema: uiSchema
     }));
   }
 
-  const {
-    widget,
-    title: label,
-    labelWidth,
-    description,
-    attrs: widgetAttrs,
-    class: widgetClass,
-    style: widgetStyle,
-    fieldAttrs,
-    fieldStyle,
-    fieldClass,
-    emptyValue,
-    width,
-    getWidget,
-    ...uiProps
-  } = uiOptions;
+  var widget = uiOptions.widget,
+      label = uiOptions.title,
+      labelWidth = uiOptions.labelWidth,
+      description = uiOptions.description,
+      widgetAttrs = uiOptions.attrs,
+      widgetClass = uiOptions.class,
+      widgetStyle = uiOptions.style,
+      fieldAttrs = uiOptions.fieldAttrs,
+      fieldStyle = uiOptions.fieldStyle,
+      fieldClass = uiOptions.fieldClass,
+      emptyValue = uiOptions.emptyValue,
+      width = uiOptions.width,
+      getWidget = uiOptions.getWidget,
+      uiProps = _objectWithoutProperties(uiOptions, ["widget", "title", "labelWidth", "description", "attrs", "class", "style", "fieldAttrs", "fieldStyle", "fieldClass", "emptyValue", "width", "getWidget"]);
+
   return {
-    widget,
-    label,
-    labelWidth,
-    description,
-    widgetAttrs,
-    widgetClass,
-    widgetStyle,
-    fieldAttrs,
-    width,
-    fieldStyle,
-    fieldClass,
-    emptyValue,
-    getWidget,
-    uiProps
+    widget: widget,
+    label: label,
+    labelWidth: labelWidth,
+    description: description,
+    widgetAttrs: widgetAttrs,
+    widgetClass: widgetClass,
+    widgetStyle: widgetStyle,
+    fieldAttrs: fieldAttrs,
+    width: width,
+    fieldStyle: fieldStyle,
+    fieldClass: fieldClass,
+    emptyValue: emptyValue,
+    getWidget: getWidget,
+    uiProps: uiProps
   };
 } // 解析用户配置的 errorSchema options
 
-function getUserErrOptions({
-  schema = {},
-  uiSchema = {},
-  errorSchema = {}
-}) {
-  return Object.assign({}, ...[schema, uiSchema, errorSchema].map(itemSchema => Object.keys(itemSchema).reduce((options, key) => {
-    const value = itemSchema[key]; // options 内外合并
+function getUserErrOptions(_ref7) {
+  var _ref7$schema = _ref7.schema,
+      schema = _ref7$schema === void 0 ? {} : _ref7$schema,
+      _ref7$uiSchema = _ref7.uiSchema,
+      uiSchema = _ref7$uiSchema === void 0 ? {} : _ref7$uiSchema,
+      _ref7$errorSchema = _ref7.errorSchema,
+      errorSchema = _ref7$errorSchema === void 0 ? {} : _ref7$errorSchema;
+  return Object.assign.apply(Object, [{}].concat(_toConsumableArray([schema, uiSchema, errorSchema].map(function (itemSchema) {
+    return Object.keys(itemSchema).reduce(function (options, key) {
+      var value = itemSchema[key]; // options 内外合并
 
-    if (key === 'err:options' && isObject(value)) {
-      return { ...options,
-        ...value
-      };
-    }
+      if (key === 'err:options' && isObject(value)) {
+        return _objectSpread2(_objectSpread2({}, options), value);
+      }
 
-    if (key.indexOf('err:') === 0) {
-      return { ...options,
-        [key.substring(4)]: value
-      };
-    }
+      if (key.indexOf('err:') === 0) {
+        return _objectSpread2(_objectSpread2({}, options), {}, _defineProperty({}, key.substring(4), value));
+      }
 
-    return options;
-  }, {})));
+      return options;
+    }, {});
+  }))));
 } // ui:order object-> properties 排序
 
 function orderProperties(properties, order) {
@@ -8417,22 +8653,30 @@ function orderProperties(properties, order) {
     return properties;
   }
 
-  const arrayToHash = arr => arr.reduce((prev, curr) => {
-    prev[curr] = true;
-    return prev;
-  }, {});
+  var arrayToHash = function arrayToHash(arr) {
+    return arr.reduce(function (prev, curr) {
+      prev[curr] = true;
+      return prev;
+    }, {});
+  };
 
-  const errorPropList = arr => arr.length > 1 ? `properties '${arr.join("', '")}'` : `property '${arr[0]}'`;
+  var errorPropList = function errorPropList(arr) {
+    return arr.length > 1 ? "properties '".concat(arr.join("', '"), "'") : "property '".concat(arr[0], "'");
+  };
 
-  const propertyHash = arrayToHash(properties);
-  const orderFiltered = order.filter(prop => prop === '*' || propertyHash[prop]);
-  const orderHash = arrayToHash(orderFiltered);
-  const rest = properties.filter(prop => !orderHash[prop]);
-  const restIndex = orderFiltered.indexOf('*');
+  var propertyHash = arrayToHash(properties);
+  var orderFiltered = order.filter(function (prop) {
+    return prop === '*' || propertyHash[prop];
+  });
+  var orderHash = arrayToHash(orderFiltered);
+  var rest = properties.filter(function (prop) {
+    return !orderHash[prop];
+  });
+  var restIndex = orderFiltered.indexOf('*');
 
   if (restIndex === -1) {
     if (rest.length) {
-      throw new Error(`uiSchema order list does not contain ${errorPropList(rest)}`);
+      throw new Error("uiSchema order list does not contain ".concat(errorPropList(rest)));
     }
 
     return orderFiltered;
@@ -8442,8 +8686,9 @@ function orderProperties(properties, order) {
     throw new Error('uiSchema order list contains more than one wildcard item');
   }
 
-  const complete = [...orderFiltered];
-  complete.splice(restIndex, 1, ...rest);
+  var complete = _toConsumableArray(orderFiltered);
+
+  complete.splice.apply(complete, [restIndex, 1].concat(_toConsumableArray(rest)));
   return complete;
 }
 /**
@@ -8473,26 +8718,33 @@ function toConstant(schema) {
  * @returns {boolean|*}
  */
 
-function isSelect(_schema, rootSchema = {}) {
-  const schema = retrieveSchema(_schema, rootSchema);
-  const altSchemas = schema.oneOf || schema.anyOf;
+function isSelect(_schema) {
+  var rootSchema = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var schema = retrieveSchema(_schema, rootSchema);
+  var altSchemas = schema.oneOf || schema.anyOf;
 
   if (Array.isArray(schema.enum)) {
     return true;
   }
 
   if (Array.isArray(altSchemas)) {
-    return altSchemas.every(altSchemasItem => isConstant(altSchemasItem));
+    return altSchemas.every(function (altSchemasItem) {
+      return isConstant(altSchemasItem);
+    });
   }
 
   return false;
 } // items 都为一个对象
 
 function isFixedItems(schema) {
-  return Array.isArray(schema.items) && schema.items.length > 0 && schema.items.every(item => isObject(item));
+  return Array.isArray(schema.items) && schema.items.length > 0 && schema.items.every(function (item) {
+    return isObject(item);
+  });
 } // 是否为多选
 
-function isMultiSelect(schema, rootSchema = {}) {
+function isMultiSelect(schema) {
+  var rootSchema = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
   if (!schema.uniqueItems || !schema.items) {
     return false;
   }
@@ -8512,67 +8764,67 @@ function allowAdditionalItems(schema) {
 function optionsList(schema, uiSchema, curNodePath, rootFormData) {
   // enum
   if (schema.enum) {
-    const uiOptions = getUserUiOptions({
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData
+    var uiOptions = getUserUiOptions({
+      schema: schema,
+      uiSchema: uiSchema,
+      curNodePath: curNodePath,
+      rootFormData: rootFormData
     }); // ui配置 enumNames 优先
 
-    const enumNames = uiOptions.enumNames || schema.enumNames;
-    return schema.enum.map((value, i) => {
-      const label = enumNames && enumNames[i] || String(value);
+    var enumNames = uiOptions.enumNames || schema.enumNames;
+    return schema.enum.map(function (value, i) {
+      var label = enumNames && enumNames[i] || String(value);
       return {
-        label,
-        value
+        label: label,
+        value: value
       };
     });
   } // oneOf | anyOf
 
 
-  const altSchemas = schema.oneOf || schema.anyOf;
-  const altUiSchemas = uiSchema.oneOf || uiSchema.anyOf;
-  return altSchemas.map((curSchema, i) => {
-    const uiOptions = altUiSchemas && altUiSchemas[i] ? getUserUiOptions({
+  var altSchemas = schema.oneOf || schema.anyOf;
+  var altUiSchemas = uiSchema.oneOf || uiSchema.anyOf;
+  return altSchemas.map(function (curSchema, i) {
+    var uiOptions = altUiSchemas && altUiSchemas[i] ? getUserUiOptions({
       schema: curSchema,
       uiSchema: altUiSchemas[i],
-      curNodePath,
-      rootFormData
+      curNodePath: curNodePath,
+      rootFormData: rootFormData
     }) : {};
-    const value = toConstant(curSchema);
-    const label = uiOptions.title || curSchema.title || String(value);
+    var value = toConstant(curSchema);
+    var label = uiOptions.title || curSchema.title || String(value);
     return {
-      label,
-      value
+      label: label,
+      value: value
     };
   });
 }
 
 var formUtils = /*#__PURE__*/Object.freeze({
-    __proto__: null,
-    replaceArrayIndex: replaceArrayIndex,
-    isHiddenWidget: isHiddenWidget,
-    getUiField: getUiField,
-    getUserUiOptions: getUserUiOptions,
-    getUiOptions: getUiOptions,
-    getWidgetConfig: getWidgetConfig,
-    getUserErrOptions: getUserErrOptions,
-    orderProperties: orderProperties,
-    isConstant: isConstant,
-    toConstant: toConstant,
-    isSelect: isSelect,
-    isFixedItems: isFixedItems,
-    isMultiSelect: isMultiSelect,
-    allowAdditionalItems: allowAdditionalItems,
-    optionsList: optionsList
+  __proto__: null,
+  replaceArrayIndex: replaceArrayIndex,
+  isHiddenWidget: isHiddenWidget,
+  getUiField: getUiField,
+  getUserUiOptions: getUserUiOptions,
+  getUiOptions: getUiOptions,
+  getWidgetConfig: getWidgetConfig,
+  getUserErrOptions: getUserErrOptions,
+  orderProperties: orderProperties,
+  isConstant: isConstant,
+  toConstant: toConstant,
+  isSelect: isSelect,
+  isFixedItems: isFixedItems,
+  isMultiSelect: isMultiSelect,
+  allowAdditionalItems: allowAdditionalItems,
+  optionsList: optionsList
 });
 
-let ajv$1 = createAjvInstance();
-let formerCustomFormats = null;
-let formerMetaSchema = null; // 创建实例
+var ajv$1 = createAjvInstance();
+var formerCustomFormats = null;
+var formerMetaSchema = null; // 创建实例
 
 function createAjvInstance() {
-  const ajvInstance = new ajv({
+  var ajvInstance = new ajv({
     errorDataPath: 'property',
     allErrors: true,
     multipleOfPrecision: 8,
@@ -8592,29 +8844,29 @@ function createAjvInstance() {
  */
 
 
-function transformAjvErrors(errors = []) {
+function transformAjvErrors() {
+  var errors = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+
   if (errors === null) {
     return [];
   }
 
-  return errors.map(e => {
-    const {
-      dataPath,
-      keyword,
-      message,
-      params,
-      schemaPath
-    } = e;
-    const property = `${dataPath}`; // put data in expected format
+  return errors.map(function (e) {
+    var dataPath = e.dataPath,
+        keyword = e.keyword,
+        message = e.message,
+        params = e.params,
+        schemaPath = e.schemaPath;
+    var property = "".concat(dataPath); // put data in expected format
 
     return {
       name: keyword,
-      property,
-      message,
-      params,
+      property: property,
+      message: message,
+      params: params,
       // specific to ajv
-      stack: `${property} ${message}`.trim(),
-      schemaPath
+      stack: "".concat(property, " ").concat(message).trim(),
+      schemaPath: schemaPath
     };
   });
 }
@@ -8629,15 +8881,18 @@ function transformAjvErrors(errors = []) {
  */
 
 
-function ajvValidateFormData({
-  formData,
-  schema,
-  transformErrors,
-  additionalMetaSchemas = [],
-  customFormats = {}
-} = {}) {
-  const hasNewMetaSchemas = !deepEquals(formerMetaSchema, additionalMetaSchemas);
-  const hasNewFormats = !deepEquals(formerCustomFormats, customFormats); // 变更了 Meta或者调整了format配置重置新的实例
+function ajvValidateFormData() {
+  var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+      formData = _ref.formData,
+      schema = _ref.schema,
+      transformErrors = _ref.transformErrors,
+      _ref$additionalMetaSc = _ref.additionalMetaSchemas,
+      additionalMetaSchemas = _ref$additionalMetaSc === void 0 ? [] : _ref$additionalMetaSc,
+      _ref$customFormats = _ref.customFormats,
+      customFormats = _ref$customFormats === void 0 ? {} : _ref$customFormats;
+
+  var hasNewMetaSchemas = !deepEquals(formerMetaSchema, additionalMetaSchemas);
+  var hasNewFormats = !deepEquals(formerCustomFormats, customFormats); // 变更了 Meta或者调整了format配置重置新的实例
 
   if (hasNewMetaSchemas || hasNewFormats) {
     ajv$1 = createAjvInstance();
@@ -8651,13 +8906,13 @@ function ajvValidateFormData({
 
 
   if (customFormats && hasNewFormats && isObject(customFormats)) {
-    Object.keys(customFormats).forEach(formatName => {
+    Object.keys(customFormats).forEach(function (formatName) {
       ajv$1.addFormat(formatName, customFormats[formatName]);
     });
     formerCustomFormats = customFormats;
   }
 
-  let validationError = null;
+  var validationError = null;
 
   try {
     ajv$1.validate(schema, formData);
@@ -8667,16 +8922,16 @@ function ajvValidateFormData({
 
 
   i18n.getCurrentLocalize()(ajv$1.errors);
-  let errors = transformAjvErrors(ajv$1.errors); // 清除错误
+  var errors = transformAjvErrors(ajv$1.errors); // 清除错误
 
   ajv$1.errors = null; // 处理异常
 
-  const noProperMetaSchema = validationError && validationError.message && typeof validationError.message === 'string' && validationError.message.includes('no schema with key or ref ');
+  var noProperMetaSchema = validationError && validationError.message && typeof validationError.message === 'string' && validationError.message.includes('no schema with key or ref ');
 
   if (noProperMetaSchema) {
-    errors = [...errors, {
+    errors = [].concat(_toConsumableArray(errors), [{
       stack: validationError.message
-    }];
+    }]);
   } // 转换错误, 如传入自定义的错误
 
 
@@ -8685,41 +8940,46 @@ function ajvValidateFormData({
   }
 
   return {
-    errors
+    errors: errors
   };
 } // 校验formData 并转换错误信息
 
-function validateFormDataAndTransformMsg({
-  formData,
-  schema,
-  uiSchema,
-  transformErrors,
-  additionalMetaSchemas = [],
-  customFormats = {},
-  errorSchema = {},
-  required = false,
-  propPath = '',
-  isOnlyFirstError = true // 只取第一条错误信息
-
-} = {}) {
+function validateFormDataAndTransformMsg() {
+  var _ref2 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+      formData = _ref2.formData,
+      schema = _ref2.schema,
+      uiSchema = _ref2.uiSchema,
+      transformErrors = _ref2.transformErrors,
+      _ref2$additionalMetaS = _ref2.additionalMetaSchemas,
+      additionalMetaSchemas = _ref2$additionalMetaS === void 0 ? [] : _ref2$additionalMetaS,
+      _ref2$customFormats = _ref2.customFormats,
+      customFormats = _ref2$customFormats === void 0 ? {} : _ref2$customFormats,
+      _ref2$errorSchema = _ref2.errorSchema,
+      errorSchema = _ref2$errorSchema === void 0 ? {} : _ref2$errorSchema,
+      _ref2$required = _ref2.required,
+      required = _ref2$required === void 0 ? false : _ref2$required,
+      _ref2$propPath = _ref2.propPath,
+      propPath = _ref2$propPath === void 0 ? '' : _ref2$propPath,
+      _ref2$isOnlyFirstErro = _ref2.isOnlyFirstError,
+      isOnlyFirstError = _ref2$isOnlyFirstErro === void 0 ? true : _ref2$isOnlyFirstErro;
   // 如果数组类型针对配置了 format 的特殊处理
 
-  const emptyArray = schema.type === 'array' && Array.isArray(formData) && formData.length === 0;
-  const isEmpty = formData === undefined || emptyArray;
+  var emptyArray = schema.type === 'array' && Array.isArray(formData) && formData.length === 0;
+  var isEmpty = formData === undefined || emptyArray;
 
   if (required) {
     if (isEmpty) {
-      const requireErrObj = {
+      var requireErrObj = {
         keyword: 'required',
         params: {
           missingProperty: propPath
         }
       }; // 用户设置校验信息
 
-      const errSchemaMsg = getUserErrOptions({
-        schema,
-        uiSchema,
-        errorSchema
+      var errSchemaMsg = getUserErrOptions({
+        schema: schema,
+        uiSchema: uiSchema,
+        errorSchema: errorSchema
       }).required;
 
       if (errSchemaMsg) {
@@ -8737,24 +8997,26 @@ function validateFormDataAndTransformMsg({
   } // 校验ajv错误信息
 
 
-  let ajvErrors = ajvValidateFormData({
-    formData,
-    schema,
-    transformErrors,
-    additionalMetaSchemas,
-    customFormats
+  var ajvErrors = ajvValidateFormData({
+    formData: formData,
+    schema: schema,
+    transformErrors: transformErrors,
+    additionalMetaSchemas: additionalMetaSchemas,
+    customFormats: customFormats
   }).errors; // 过滤顶级错误
 
   {
-    ajvErrors = ajvErrors.filter(item => item.property === '' && !item.schemaPath.includes('#/anyOf/') && !item.schemaPath.includes('#/oneOf/') || item.name === 'additionalProperties');
+    ajvErrors = ajvErrors.filter(function (item) {
+      return item.property === '' && !item.schemaPath.includes('#/anyOf/') && !item.schemaPath.includes('#/oneOf/') || item.name === 'additionalProperties';
+    });
   }
 
-  const userErrOptions = getUserErrOptions({
-    schema,
-    uiSchema,
-    errorSchema
+  var userErrOptions = getUserErrOptions({
+    schema: schema,
+    uiSchema: uiSchema,
+    errorSchema: errorSchema
   });
-  return (isOnlyFirstError && ajvErrors.length > 0 ? [ajvErrors[0]] : ajvErrors).reduce((preErrors, errorItem) => {
+  return (isOnlyFirstError && ajvErrors.length > 0 ? [ajvErrors[0]] : ajvErrors).reduce(function (preErrors, errorItem) {
     // 优先获取 errorSchema 配置
     errorItem.message = userErrOptions[errorItem.name] !== undefined ? userErrOptions[errorItem.name] : errorItem.message;
     preErrors.push(errorItem);
@@ -8778,8 +9040,8 @@ function isValid(schema, data) {
 
 function getMatchingOption(formData, options, rootSchema) {
   // eslint-disable-next-line no-plusplus
-  for (let i = 0; i < options.length; i++) {
-    const option = options[i]; // If the schema describes an object then we need to add slightly more
+  for (var i = 0; i < options.length; i++) {
+    var option = options[i]; // If the schema describes an object then we need to add slightly more
     // strict matching to the schema, because unless the schema uses the
     // "requires" keyword, an object will match the schema as long as it
     // doesn't have matching keys with a conflicting type. To do this we use an
@@ -8790,17 +9052,18 @@ function getMatchingOption(formData, options, rootSchema) {
     if (option.properties) {
       // Create an "anyOf" schema that requires at least one of the keys in the
       // "properties" object
-      const requiresAnyOf = {
-        anyOf: Object.keys(option.properties).map(key => ({
-          required: [key]
-        }))
+      var requiresAnyOf = {
+        anyOf: Object.keys(option.properties).map(function (key) {
+          return {
+            required: [key]
+          };
+        })
       };
-      let augmentedSchema; // If the "anyOf" keyword already exists, wrap the augmentation in an "allOf"
+      var augmentedSchema = void 0; // If the "anyOf" keyword already exists, wrap the augmentation in an "allOf"
 
       if (option.anyOf) {
         // Create a shallow clone of the option
-        const { ...shallowClone
-        } = option;
+        var shallowClone = _extends({}, option);
 
         if (!shallowClone.allOf) {
           shallowClone.allOf = [];
@@ -8831,11 +9094,11 @@ function getMatchingOption(formData, options, rootSchema) {
 }
 
 var validate$2 = /*#__PURE__*/Object.freeze({
-    __proto__: null,
-    ajvValidateFormData: ajvValidateFormData,
-    validateFormDataAndTransformMsg: validateFormDataAndTransformMsg,
-    isValid: isValid,
-    getMatchingOption: getMatchingOption
+  __proto__: null,
+  ajvValidateFormData: ajvValidateFormData,
+  validateFormDataAndTransformMsg: validateFormDataAndTransformMsg,
+  isValid: isValid,
+  getMatchingOption: getMatchingOption
 });
 
 /**
@@ -8859,7 +9122,7 @@ function mergeDefaultsWithFormData(defaults, formData) {
       defaults = [];
     }
 
-    return formData.map((value, idx) => {
+    return formData.map(function (value, idx) {
       if (defaults[idx]) {
         return mergeDefaultsWithFormData(defaults[idx], value);
       }
@@ -8869,9 +9132,9 @@ function mergeDefaultsWithFormData(defaults, formData) {
   }
 
   if (isObject(formData)) {
-    const acc = Object.assign({}, defaults); // Prevent mutation of source object.
+    var acc = Object.assign({}, defaults); // Prevent mutation of source object.
 
-    return Object.keys(formData).reduce((preAcc, key) => {
+    return Object.keys(formData).reduce(function (preAcc, key) {
       preAcc[key] = mergeDefaultsWithFormData(defaults ? defaults[key] : {}, formData[key]);
       return preAcc;
     }, acc);
@@ -8880,16 +9143,18 @@ function mergeDefaultsWithFormData(defaults, formData) {
   return formData;
 }
 
-function computeDefaults(_schema, parentDefaults, rootSchema, rawFormData = {}, includeUndefinedValues = false) {
-  let schema = isObject(_schema) ? _schema : {};
-  const formData = isObject(rawFormData) ? rawFormData : {}; // allOf 处理合并数据
+function computeDefaults(_schema, parentDefaults, rootSchema) {
+  var rawFormData = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+  var includeUndefinedValues = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : false;
+  var schema = isObject(_schema) ? _schema : {};
+  var formData = isObject(rawFormData) ? rawFormData : {}; // allOf 处理合并数据
 
   if ('allOf' in schema) {
     schema = resolveAllOf(schema, rootSchema, formData);
   } // Compute the defaults recursively: give highest priority to deepest nodes.
 
 
-  let defaults = parentDefaults;
+  var defaults = parentDefaults;
 
   if (isObject(defaults) && isObject(schema.default)) {
     // For object defaults, only override parent defaults that are defined in
@@ -8900,7 +9165,7 @@ function computeDefaults(_schema, parentDefaults, rootSchema, rawFormData = {}, 
     defaults = schema.default;
   } else if ('$ref' in schema) {
     // Use referenced schema defaults for this node.
-    const refSchema = findSchemaDefinition(schema.$ref, rootSchema);
+    var refSchema = findSchemaDefinition(schema.$ref, rootSchema);
     return computeDefaults(refSchema, defaults, rootSchema, formData, includeUndefinedValues);
   } else if (
   /* ('dependencies' in schema) {
@@ -8914,28 +9179,31 @@ function computeDefaults(_schema, parentDefaults, rootSchema, rawFormData = {}, 
   );
   } else if */
   isFixedItems(schema)) {
-    defaults = schema.items.map((itemSchema, idx) => computeDefaults(itemSchema, Array.isArray(parentDefaults) ? parentDefaults[idx] : undefined, rootSchema, formData, includeUndefinedValues));
+    defaults = schema.items.map(function (itemSchema, idx) {
+      return computeDefaults(itemSchema, Array.isArray(parentDefaults) ? parentDefaults[idx] : undefined, rootSchema, formData, includeUndefinedValues);
+    });
   } else if ('oneOf' in schema) {
-    const matchSchema = schema.oneOf[getMatchingOption(formData, schema.oneOf)];
+    var matchSchema = schema.oneOf[getMatchingOption(formData, schema.oneOf)];
 
     if (schema.properties && matchSchema.properties) {
       // 对象 oneOf 需要合并原属性和 oneOf 属性
-      const mergeSchema = mergeObjects(schema, matchSchema);
+      var mergeSchema = mergeObjects(schema, matchSchema);
       delete mergeSchema.oneOf;
       schema = mergeSchema;
     } else {
       schema = matchSchema;
     }
   } else if ('anyOf' in schema) {
-    const matchSchema = schema.anyOf[getMatchingOption(formData, schema.anyOf)];
+    var _matchSchema = schema.anyOf[getMatchingOption(formData, schema.anyOf)];
 
-    if (schema.properties && matchSchema.properties) {
+    if (schema.properties && _matchSchema.properties) {
       // 对象 anyOf 需要合并原属性和 anyOf 属性
-      const mergeSchema = mergeObjects(schema, matchSchema);
-      delete mergeSchema.anyOf;
-      schema = mergeSchema;
+      var _mergeSchema = mergeObjects(schema, _matchSchema);
+
+      delete _mergeSchema.anyOf;
+      schema = _mergeSchema;
     } else {
-      schema = matchSchema;
+      schema = _matchSchema;
     }
   } // Not defaults defined for this node, fallback to generic typed ones.
 
@@ -8951,10 +9219,10 @@ function computeDefaults(_schema, parentDefaults, rootSchema, rawFormData = {}, 
     // We need to recur for object schema inner default values.
 
     case 'object':
-      return Object.keys(schema.properties || {}).reduce((acc, key) => {
+      return Object.keys(schema.properties || {}).reduce(function (acc, key) {
         // Compute the defaults for this node, with the parent defaults we might
         // have from a previous run: defaults[key].
-        const computedDefault = computeDefaults(schema.properties[key], (defaults || {})[key], rootSchema, (formData || {})[key], includeUndefinedValues);
+        var computedDefault = computeDefaults(schema.properties[key], (defaults || {})[key], rootSchema, (formData || {})[key], includeUndefinedValues);
 
         if (includeUndefinedValues || computedDefault !== undefined) {
           acc[key] = computedDefault;
@@ -8966,23 +9234,27 @@ function computeDefaults(_schema, parentDefaults, rootSchema, rawFormData = {}, 
     case 'array':
       // Inject defaults into existing array defaults
       if (Array.isArray(defaults)) {
-        defaults = defaults.map((item, idx) => computeDefaults(schema.items[idx] || schema.additionalItems || {}, item, rootSchema, {}, includeUndefinedValues));
+        defaults = defaults.map(function (item, idx) {
+          return computeDefaults(schema.items[idx] || schema.additionalItems || {}, item, rootSchema, {}, includeUndefinedValues);
+        });
       } // Deeply inject defaults into already existing form data
 
 
       if (Array.isArray(rawFormData)) {
-        defaults = rawFormData.map((item, idx) => computeDefaults(schema.items, (defaults || {})[idx], rootSchema, item, {}));
+        defaults = rawFormData.map(function (item, idx) {
+          return computeDefaults(schema.items, (defaults || {})[idx], rootSchema, item, {}, includeUndefinedValues);
+        });
       }
 
       if (schema.minItems) {
         if (!isMultiSelect(schema, rootSchema)) {
-          const defaultsLength = defaults ? defaults.length : 0;
+          var defaultsLength = defaults ? defaults.length : 0;
 
           if (schema.minItems > defaultsLength) {
-            const defaultEntries = defaults || []; // populate the array with the defaults
+            var defaultEntries = defaults || []; // populate the array with the defaults
 
-            const fillerSchema = Array.isArray(schema.items) ? schema.additionalItems : schema.items;
-            const fillerEntries = fillObj(new Array(schema.minItems - defaultsLength), computeDefaults(fillerSchema, fillerSchema.defaults, rootSchema, {}, includeUndefinedValues));
+            var fillerSchema = Array.isArray(schema.items) ? schema.additionalItems : schema.items;
+            var fillerEntries = fillObj(new Array(schema.minItems - defaultsLength), computeDefaults(fillerSchema, fillerSchema.defaults, rootSchema, {}, includeUndefinedValues));
             return defaultEntries.concat(fillerEntries);
           }
         } else {
@@ -8998,13 +9270,16 @@ function computeDefaults(_schema, parentDefaults, rootSchema, rawFormData = {}, 
 } // 获取默认form data
 
 
-function getDefaultFormState(_schema, formData, rootSchema = {}, includeUndefinedValues = true) {
+function getDefaultFormState(_schema, formData) {
+  var rootSchema = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+  var includeUndefinedValues = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : true;
+
   if (!isObject(_schema)) {
-    throw new Error(`Invalid schema: ${_schema}`);
+    throw new Error("Invalid schema: ".concat(_schema));
   }
 
-  const schema = retrieveSchema(_schema, rootSchema, formData);
-  const defaults = computeDefaults(schema, _schema.default, rootSchema, formData, includeUndefinedValues);
+  var schema = retrieveSchema(_schema, rootSchema, formData);
+  var defaults = computeDefaults(schema, _schema.default, rootSchema, formData, includeUndefinedValues);
 
   if (typeof formData === 'undefined') {
     // No form data? Use schema defaults.
@@ -9029,35 +9304,47 @@ function getDefaultFormState(_schema, formData, rootSchema = {}, includeUndefine
 var vueProps = {
   formFooter: {
     type: Object,
-    default: () => ({
-      show: true,
-      okBtn: '保存',
-      cancelBtn: '取消'
-    })
+    default: function _default() {
+      return {
+        show: true,
+        okBtn: '保存',
+        cancelBtn: '取消'
+      };
+    }
   },
   value: {
     type: null,
-    default: () => ({}),
+    default: function _default() {
+      return {};
+    },
     required: true
   },
   formProps: {
     type: Object,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   },
   schema: {
     type: Object,
-    default: () => ({}),
+    default: function _default() {
+      return {};
+    },
     required: true
   },
   // 重置ui样式
   uiSchema: {
     type: Object,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   },
   // 自定义校验规则
   customFormats: {
     type: Object,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   },
   // 自定义校验
   customRule: {
@@ -9067,7 +9354,9 @@ var vueProps = {
   // 重置自定义错误
   errorSchema: {
     type: Object,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   }
 };
 
@@ -9087,26 +9376,21 @@ var FormFooter = {
     },
     globalOptions: null
   },
-
-  render(h) {
-    const self = this;
-    const {
-      okBtn,
-      cancelBtn,
-      globalOptions: {
-        COMPONENT_MAP
-      }
-    } = this.$props;
+  render: function render(h) {
+    var self = this;
+    var _this$$props = this.$props,
+        okBtn = _this$$props.okBtn,
+        cancelBtn = _this$$props.cancelBtn,
+        COMPONENT_MAP = _this$$props.globalOptions.COMPONENT_MAP;
     return h(COMPONENT_MAP.formItem, {
       class: {
         formFooter_item: true
       }
     }, [h(COMPONENT_MAP.button, {
       on: {
-        click() {
+        click: function click() {
           self.$emit('onCancel');
         }
-
       }
     }, cancelBtn), h(COMPONENT_MAP.button, {
       style: {
@@ -9116,14 +9400,12 @@ var FormFooter = {
         type: 'primary'
       },
       on: {
-        click() {
+        click: function click() {
           self.$emit('onSubmit');
         }
-
       }
     }, okBtn)]);
   }
-
 };
 
 /**
@@ -9141,17 +9423,23 @@ var vueProps$1 = {
   // 当前节点schema
   schema: {
     type: Object,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   },
   // 当前节点Ui Schema
   uiSchema: {
     type: Object,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   },
   // 当前节点Error Schema
   errorSchema: {
     type: Object,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   },
   // 自定义校验
   customRule: {
@@ -9161,17 +9449,23 @@ var vueProps$1 = {
   // 自定义校验规则
   customFormats: {
     type: Object,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   },
   // 根节点 Schema
   rootSchema: {
     type: Object,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   },
   // 根节点的数据
   rootFormData: {
     type: null,
-    default: () => ({})
+    default: function _default() {
+      return {};
+    }
   },
   // 当前节点路径
   curNodePath: {
@@ -9374,9 +9668,6 @@ __vue_render__._withStripped = true;
     undefined
   );
 
-/**
- * Created by Liu.Jun on 2020/4/23 11:24.
- */
 var Widget = {
   name: 'Widget',
   props: {
@@ -9393,19 +9684,27 @@ var Widget = {
     },
     schema: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     uiSchema: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     errorSchema: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     customFormats: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     // 自定义校验
     customRule: {
@@ -9429,10 +9728,12 @@ var Widget = {
     // 部分场景可能需要格式化值，如vue .number 修饰符
     formatValue: {
       type: [Function],
-      default: val => ({
-        update: true,
-        value: val
-      })
+      default: function _default(val) {
+        return {
+          update: true,
+          value: val
+        };
+      }
     },
     rootFormData: {
       type: null
@@ -9461,37 +9762,51 @@ var Widget = {
     // Widget attrs
     widgetAttrs: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     // Widget className
     widgetClass: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     // Widget style
     widgetStyle: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     // Field attrs
     fieldAttrs: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     // Field className
     fieldClass: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     // Field style
     fieldStyle: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     // props
     uiProps: {
       type: Object,
-      default: () => ({})
+      default: function _default() {
+        return {};
+      }
     },
     formProps: null,
     getWidget: null,
@@ -9500,17 +9815,16 @@ var Widget = {
   },
   computed: {
     value: {
-      get() {
+      get: function get() {
         if (this.isFormData) {
           return getPathVal$1(this.rootFormData, this.curNodePath);
         }
 
         return this.curValue;
       },
-
-      set(value) {
+      set: function set(value) {
         // 大多组件删除为空值会重置为null。
-        const trueValue = value === '' || value === null ? this.emptyValue : value;
+        var trueValue = value === '' || value === null ? this.emptyValue : value;
 
         if (this.isFormData) {
           setPathVal(this.rootFormData, this.curNodePath, trueValue);
@@ -9518,11 +9832,9 @@ var Widget = {
 
         this.$emit('onChange', trueValue);
       }
-
     }
   },
-
-  created() {
+  created: function created() {
     // 枚举类型默认值为第一个选项
     if (this.uiProps.enumOptions && this.uiProps.enumOptions.length > 0 && this.value === undefined && this.value !== this.uiProps.enumOptions[0]) {
       // array 渲染为多选框时默认为空数组
@@ -9533,14 +9845,13 @@ var Widget = {
       }
     }
   },
+  render: function render(h) {
+    var self = this; // 判断是否为根节点
 
-  render(h) {
-    const self = this; // 判断是否为根节点
+    var isRootNode = isRootNodePath(this.curNodePath); // labelPosition left/right
 
-    const isRootNode = isRootNodePath(this.curNodePath); // labelPosition left/right
-
-    const miniDesModel = self.formProps && self.formProps.labelPosition !== 'top';
-    const descriptionVNode = self.description ? h('p', {
+    var miniDesModel = self.formProps && self.formProps.labelPosition !== 'top';
+    var descriptionVNode = self.description ? h('p', {
       domProps: {
         innerHTML: self.description
       },
@@ -9548,11 +9859,10 @@ var Widget = {
         genFromWidget_des: true
       }
     }) : null;
-    const {
-      COMPONENT_MAP,
-      ICONS_MAP
-    } = self.globalOptions;
-    const miniDescriptionVNode = miniDesModel && descriptionVNode ? h(COMPONENT_MAP.popover, {
+    var _self$globalOptions = self.globalOptions,
+        COMPONENT_MAP = _self$globalOptions.COMPONENT_MAP,
+        ICONS_MAP = _self$globalOptions.ICONS_MAP;
+    var miniDescriptionVNode = miniDesModel && descriptionVNode ? h(COMPONENT_MAP.popover, {
       style: {
         margin: '0 2px',
         fontSize: '16px',
@@ -9567,67 +9877,66 @@ var Widget = {
       class: ICONS_MAP.question
     })]) : null; // form-item style
 
-    const formItemStyle = { ...self.fieldStyle,
-      ...(self.width ? {
-        width: self.width,
-        flexBasis: self.width,
-        paddingRight: '10px'
-      } : {})
-    };
+    var formItemStyle = _objectSpread2(_objectSpread2({}, self.fieldStyle), self.width ? {
+      width: self.width,
+      flexBasis: self.width,
+      paddingRight: '10px'
+    } : {});
+
     return h(COMPONENT_MAP.formItem, {
-      class: { ...self.fieldClass,
+      class: _objectSpread2(_objectSpread2({}, self.fieldClass), {}, {
         genFormItem: true
-      },
+      }),
       style: formItemStyle,
       attrs: self.fieldAttrs,
-      props: {
-        labelWidth: self.labelWidth,
-        ...(this.isFormData ? {
-          // 这里对根节点打特殊标志，绕过elementUi无prop属性不校验
-          prop: isRootNode ? '__$$root' : path2prop(self.curNodePath),
-          rules: [{
-            validator(rule, value, callback) {
-              if (isRootNode) value = self.rootFormData; // 校验是通过对schema逐级展开校验 这里只捕获根节点错误
+      props: _objectSpread2({
+        labelWidth: self.labelWidth
+      }, this.isFormData ? {
+        // 这里对根节点打特殊标志，绕过elementUi无prop属性不校验
+        prop: isRootNode ? '__$$root' : path2prop(self.curNodePath),
+        rules: [{
+          validator: function validator(rule, value, callback) {
+            if (isRootNode) value = self.rootFormData; // 校验是通过对schema逐级展开校验 这里只捕获根节点错误
 
-              const errors = validateFormDataAndTransformMsg({
-                formData: value,
-                schema: self.$props.schema,
-                uiSchema: self.$props.uiSchema,
-                customFormats: self.$props.customFormats,
-                errorSchema: self.errorSchema,
-                required: self.required,
-                propPath: path2prop(self.curNodePath)
+            var errors = validateFormDataAndTransformMsg({
+              formData: value,
+              schema: self.$props.schema,
+              uiSchema: self.$props.uiSchema,
+              customFormats: self.$props.customFormats,
+              errorSchema: self.errorSchema,
+              required: self.required,
+              propPath: path2prop(self.curNodePath)
+            });
+            if (errors.length > 0) return callback(errors[0].message); // customRule 如果存在自定义校验
+
+            var curCustomRule = self.$props.customRule;
+
+            if (curCustomRule && typeof curCustomRule === 'function') {
+              return curCustomRule({
+                field: self.curNodePath,
+                value: value,
+                rootFormData: self.rootFormData,
+                callback: callback
               });
-              if (errors.length > 0) return callback(errors[0].message); // customRule 如果存在自定义校验
+            }
 
-              const curCustomRule = self.$props.customRule;
-
-              if (curCustomRule && typeof curCustomRule === 'function') {
-                return curCustomRule({
-                  field: self.curNodePath,
-                  value,
-                  rootFormData: self.rootFormData,
-                  callback
-                });
-              }
-
-              return callback();
-            },
-
-            trigger: 'blur'
-          }]
-        } : {})
-      },
+            return callback();
+          },
+          trigger: 'blur'
+        }]
+      } : {}),
       scopedSlots: {
         // 错误只能显示一行，多余...
-        error: props => props.error ? h('p', {
-          class: {
-            formItemErrorBox: true
-          },
-          attrs: {
-            title: props.error
-          }
-        }, [props.error]) : null
+        error: function error(props) {
+          return props.error ? h('p', {
+            class: {
+              formItemErrorBox: true
+            },
+            attrs: {
+              title: props.error
+            }
+          }, [props.error]) : null;
+        }
       }
     }, [self.label ? h('span', {
       slot: 'label',
@@ -9635,17 +9944,16 @@ var Widget = {
         genFormLabel: true,
         genFormItemRequired: self.required
       }
-    }, [`${self.label}`, miniDescriptionVNode, `${self.formProps && self.formProps.labelSuffix || ''}`]) : null, // description
+    }, ["".concat(self.label), miniDescriptionVNode, "".concat(self.formProps && self.formProps.labelSuffix || '')]) : null, // description
     // 非mini模式显示 description
     !miniDesModel ? descriptionVNode : null, h( // 关键输入组件
     self.widget, {
       style: self.widgetStyle,
       class: self.widgetClass,
-      attrs: { ...self.widgetAttrs,
-        ...self.uiProps,
+      attrs: _objectSpread2(_objectSpread2(_objectSpread2({}, self.widgetAttrs), self.uiProps), {}, {
         value: this.value // v-model
 
-      },
+      }),
       ref: 'widgetRef',
       on: {
         'hook:mounted': function widgetMounted() {
@@ -9654,9 +9962,8 @@ var Widget = {
             self.getWidget.call(null, self.$refs.widgetRef);
           }
         },
-
-        input(event) {
-          const formatValue = self.formatValue(event); // 默认用户输入变了都是需要更新form数据保持同步，唯一特例 input number
+        input: function input(event) {
+          var formatValue = self.formatValue(event); // 默认用户输入变了都是需要更新form数据保持同步，唯一特例 input number
           // 为了兼容 number 小数点后0结尾的数据场景
           // 比如 1. 1.010 这类特殊数据输入是不需要触发 新值的设置，否则会导致schema校验为非数字
           // 但由于element为了解另外的问题，会在nextTick时强制同步dom的值等于vm的值所以无法通过这种方式来hack，这里旧的这份逻辑依旧保留 不过update一直为true
@@ -9665,46 +9972,45 @@ var Widget = {
             self.value = formatValue.value;
           }
         }
-
       }
     })]);
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/4/21 9:24.
- */
 var ObjectField = {
   name: 'ObjectField',
   functional: true,
   props: vueProps$1,
+  render: function render(h, context) {
+    var _context$props = context.props,
+        schema = _context$props.schema,
+        uiSchema = _context$props.uiSchema,
+        errorSchema = _context$props.errorSchema,
+        needValidFieldGroup = _context$props.needValidFieldGroup,
+        curNodePath = _context$props.curNodePath,
+        rootFormData = _context$props.rootFormData,
+        globalOptions = _context$props.globalOptions; // required
 
-  render(h, context) {
-    const {
-      schema,
-      uiSchema,
-      errorSchema,
-      needValidFieldGroup,
-      curNodePath,
-      rootFormData,
-      globalOptions
-    } = context.props; // required
-
-    const isRequired = name => Array.isArray(schema.required) && !!~schema.required.indexOf(name); // 存在 dependencies 配置，需要当前属性是否存在依赖关系 和当前属性是否正在被依赖
+    var isRequired = function isRequired(name) {
+      return Array.isArray(schema.required) && !!~schema.required.indexOf(name);
+    }; // 存在 dependencies 配置，需要当前属性是否存在依赖关系 和当前属性是否正在被依赖
     // tip: 判断依赖关系需要使用了 formData 的值来做判断，所以当用户输入的时候会触发整个对象树重新渲染
     // TODO: 每个属性都需要单独来遍历 dependencies 属性可以优化一点点点点点（可通过 key value 反转值加个缓存来计算）
 
 
-    const isDependOn = name => {
-      let isDependency = false; // 是否是一个被依赖项
+    var isDependOn = function isDependOn(name) {
+      var isDependency = false; // 是否是一个被依赖项
 
-      let curDependent = false; // 当前是否触发依赖
+      var curDependent = false; // 当前是否触发依赖
 
       if (isObject(schema.dependencies)) {
-        curDependent = Object.entries(schema.dependencies).some(([key, value]) => {
+        curDependent = Object.entries(schema.dependencies).some(function (_ref) {
+          var _ref2 = _slicedToArray(_ref, 2),
+              key = _ref2[0],
+              value = _ref2[1];
+
           // 是否和当前属性存在依赖关系
-          const tempDependency = !!(Array.isArray(value) && ~value.indexOf(name)); // 是否是一个被依赖项
+          var tempDependency = !!(Array.isArray(value) && ~value.indexOf(name)); // 是否是一个被依赖项
 
           isDependency = isDependency || tempDependency; // 当前需要依赖
 
@@ -9713,63 +10019,62 @@ var ObjectField = {
       }
 
       return {
-        isDependency,
-        curDependent
+        isDependency: isDependency,
+        curDependent: curDependent
       };
     };
 
-    const {
-      title,
-      description,
-      showTitle,
-      showDescription,
-      order,
-      fieldClass,
-      fieldAttrs,
-      fieldStyle,
-      onlyShowIfDependent
-    } = getUiOptions({
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData
-    });
-    const properties = Object.keys(schema.properties || {});
-    const orderedProperties = orderProperties(properties, order); // 递归参数
+    var _getUiOptions = getUiOptions({
+      schema: schema,
+      uiSchema: uiSchema,
+      curNodePath: curNodePath,
+      rootFormData: rootFormData
+    }),
+        title = _getUiOptions.title,
+        description = _getUiOptions.description,
+        showTitle = _getUiOptions.showTitle,
+        showDescription = _getUiOptions.showDescription,
+        order = _getUiOptions.order,
+        fieldClass = _getUiOptions.fieldClass,
+        fieldAttrs = _getUiOptions.fieldAttrs,
+        fieldStyle = _getUiOptions.fieldStyle,
+        onlyShowIfDependent = _getUiOptions.onlyShowIfDependent;
 
-    const propertiesVNodeList = orderedProperties.map(name => {
-      const required = isRequired(name);
-      const {
-        isDependency,
-        curDependent
-      } = isDependOn(name);
+    var properties = Object.keys(schema.properties || {});
+    var orderedProperties = orderProperties(properties, order); // 递归参数
+
+    var propertiesVNodeList = orderedProperties.map(function (name) {
+      var required = isRequired(name);
+
+      var _isDependOn = isDependOn(name),
+          isDependency = _isDependOn.isDependency,
+          curDependent = _isDependOn.curDependent;
+
       return h( // onlyShowWhenDependent 只渲染被依赖的属性
       isDependency && onlyShowIfDependent && !curDependent ? null : SchemaField, {
         key: name,
-        props: { ...context.props,
+        props: _objectSpread2(_objectSpread2({}, context.props), {}, {
           schema: schema.properties[name],
           uiSchema: uiSchema[name],
           errorSchema: errorSchema[name],
           required: required || curDependent,
           curNodePath: computedCurPath(curNodePath, name)
-        }
+        })
       });
     });
     return h(__vue_component__, {
       props: {
-        title,
-        description,
-        showTitle,
-        showDescription
+        title: title,
+        description: description,
+        showTitle: showTitle,
+        showDescription: showDescription
       },
-      class: { ...context.data.class,
-        ...fieldClass
-      },
+      class: _objectSpread2(_objectSpread2({}, context.data.class), fieldClass),
       attrs: fieldAttrs,
       style: fieldStyle
     }, [h('template', {
       slot: 'default'
-    }, [...propertiesVNodeList, // 插入一个Widget，校验 object组 - minProperties. maxProperties. oneOf 等需要外层校验的数据
+    }, [].concat(_toConsumableArray(propertiesVNodeList), [// 插入一个Widget，校验 object组 - minProperties. maxProperties. oneOf 等需要外层校验的数据
     needValidFieldGroup ? h(Widget, {
       key: 'validateWidget-object',
       class: {
@@ -9777,48 +10082,44 @@ var ObjectField = {
         'validateWidget-object': true
       },
       props: {
-        schema: Object.entries(schema).reduce((preVal, [key, value]) => {
+        schema: Object.entries(schema).reduce(function (preVal, _ref3) {
+          var _ref4 = _slicedToArray(_ref3, 2),
+              key = _ref4[0],
+              value = _ref4[1];
+
           if (schema.additionalProperties === false || !['properties', 'id', '$id'].includes(key)) preVal[key] = value;
           return preVal;
         }, {}),
-        uiSchema,
-        errorSchema,
-        curNodePath,
-        rootFormData,
-        globalOptions
+        uiSchema: uiSchema,
+        errorSchema: errorSchema,
+        curNodePath: curNodePath,
+        rootFormData: rootFormData,
+        globalOptions: globalOptions
       }
-    }) : null])]);
+    }) : null]))]);
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/4/21 9:24.
- */
 var StringField = {
   name: 'StringField',
   props: vueProps$1,
   functional: true,
+  render: function render(h, context) {
+    var _context$props = context.props,
+        schema = _context$props.schema,
+        uiSchema = _context$props.uiSchema,
+        curNodePath = _context$props.curNodePath,
+        rootFormData = _context$props.rootFormData,
+        WIDGET_MAP = _context$props.globalOptions.WIDGET_MAP; // 可能是枚举数据使用select组件，否则使用 input
 
-  render(h, context) {
-    const {
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData,
-      globalOptions: {
-        WIDGET_MAP
-      }
-    } = context.props; // 可能是枚举数据使用select组件，否则使用 input
-
-    const enumOptions = isSelect(schema) && optionsList(schema, uiSchema, curNodePath, rootFormData);
-    const widgetConfig = getWidgetConfig({
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData
-    }, () => {
-      const isNumber = schema.type === 'number' || schema.type === 'integer';
+    var enumOptions = isSelect(schema) && optionsList(schema, uiSchema, curNodePath, rootFormData);
+    var widgetConfig = getWidgetConfig({
+      schema: schema,
+      uiSchema: uiSchema,
+      curNodePath: curNodePath,
+      rootFormData: rootFormData
+    }, function () {
+      var isNumber = schema.type === 'number' || schema.type === 'integer';
       return {
         widget: enumOptions ? WIDGET_MAP.common.select : WIDGET_MAP.formats[schema.format] || (isNumber ? WIDGET_MAP.types.number : WIDGET_MAP.types.string)
       };
@@ -9828,13 +10129,10 @@ var StringField = {
       widgetConfig.uiProps.enumOptions = enumOptions;
     }
 
-    return h(Widget, { ...context.data,
-      props: { ...context.props,
-        ...widgetConfig
-      }
-    });
+    return h(Widget, _objectSpread2(_objectSpread2({}, context.data), {}, {
+      props: _objectSpread2(_objectSpread2({}, context.props), widgetConfig)
+    }));
   }
-
 };
 
 /**
@@ -9845,11 +10143,9 @@ var NumberField = {
   name: 'NumberField',
   props: vueProps$1,
   functional: true,
-
-  render(h, context) {
+  render: function render(h, context) {
     return h(StringField, context.data);
   }
-
 };
 
 /**
@@ -9860,50 +10156,42 @@ var IntegerField = {
   name: 'IntegerField',
   props: vueProps$1,
   functional: true,
-
-  render(h, context) {
+  render: function render(h, context) {
     return h(StringField, context.data);
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/4/23 10:50.
- */
 var BooleanField = {
   name: 'BooleanField',
   props: vueProps$1,
   functional: true,
+  render: function render(h, context) {
+    var _context$props = context.props,
+        schema = _context$props.schema,
+        uiSchema = _context$props.uiSchema,
+        curNodePath = _context$props.curNodePath,
+        rootFormData = _context$props.rootFormData,
+        globalOptions = _context$props.globalOptions; // Bool 会默认传入枚举类型选项 true false
 
-  render(h, context) {
-    const {
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData,
-      globalOptions
-    } = context.props; // Bool 会默认传入枚举类型选项 true false
-
-    const enumOptions = optionsList({
+    var enumOptions = optionsList({
       enumNames: schema.enumNames || ['true', 'false'],
       enum: schema.enum || [true, false]
     }, uiSchema, curNodePath, rootFormData);
-    const widgetConfig = getWidgetConfig({
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData
-    }, () => ({
-      widget: globalOptions.WIDGET_MAP.types.boolean
-    }));
-    widgetConfig.uiProps.enumOptions = widgetConfig.uiProps.enumOptions || enumOptions;
-    return h(Widget, { ...context.data,
-      props: { ...context.props,
-        ...widgetConfig
-      }
+    var widgetConfig = getWidgetConfig({
+      schema: schema,
+      uiSchema: uiSchema,
+      curNodePath: curNodePath,
+      rootFormData: rootFormData
+    }, function () {
+      return {
+        widget: globalOptions.WIDGET_MAP.types.boolean
+      };
     });
+    widgetConfig.uiProps.enumOptions = widgetConfig.uiProps.enumOptions || enumOptions;
+    return h(Widget, _objectSpread2(_objectSpread2({}, context.data), {}, {
+      props: _objectSpread2(_objectSpread2({}, context.props), widgetConfig)
+    }));
   }
-
 };
 
 /**
@@ -9950,12 +10238,11 @@ var ArrayOrderList = {
     globalOptions: null
   },
   computed: {
-    canAdd() {
-      const {
-        addable,
-        maxItems,
-        vNodeList
-      } = this.$props; // 配置不可添加
+    canAdd: function canAdd() {
+      var _this$$props = this.$props,
+          addable = _this$$props.addable,
+          maxItems = _this$$props.maxItems,
+          vNodeList = _this$$props.vNodeList; // 配置不可添加
 
       if (!addable) return false; // 配置了最大个数
 
@@ -9965,13 +10252,11 @@ var ArrayOrderList = {
 
       return true;
     },
-
-    canRemove() {
-      const {
-        removable,
-        minItems,
-        vNodeList
-      } = this.$props; // 配置不可添加
+    canRemove: function canRemove() {
+      var _this$$props2 = this.$props,
+          removable = _this$$props2.removable,
+          minItems = _this$$props2.minItems,
+          vNodeList = _this$$props2.vNodeList; // 配置不可添加
 
       if (!removable) return false;
 
@@ -9981,32 +10266,29 @@ var ArrayOrderList = {
 
       return true;
     }
-
   },
+  render: function render(h) {
+    var _this = this;
 
-  render(h) {
     // 没有数据，且不能添加不渲染该组件
     if (this.vNodeList <= 0 && !this.addable) return null;
-    const {
-      ICONS_MAP
-    } = this.globalOptions; // 是否可继续添加元素
+    var ICONS_MAP = this.globalOptions.ICONS_MAP; // 是否可继续添加元素
 
     return h('div', {
       class: {
         arrayOrderList: true
       }
-    }, this.vNodeList.map(({
-      key,
-      vNode: VnodeItem
-    }, index) => {
-      const trueIndex = this.tupleItemsLength + index;
-      const indexNumber = index + 1;
+    }, this.vNodeList.map(function (_ref, index) {
+      var key = _ref.key,
+          VnodeItem = _ref.vNode;
+      var trueIndex = _this.tupleItemsLength + index;
+      var indexNumber = index + 1;
       return h('div', {
-        key,
+        key: key,
         class: {
           arrayOrderList_item: true
         }
-      }, [this.showIndexNumber ? h('div', {
+      }, [_this.showIndexNumber ? h('div', {
         class: {
           arrayListItem_index: true
         }
@@ -10016,22 +10298,20 @@ var ArrayOrderList = {
         }
       }, [h('button', {
         // 配置不可排序不显示排序按钮
-        style: { ...(!this.sortable ? {
-            display: 'none'
-          } : {})
-        },
+        style: _objectSpread2({}, !_this.sortable ? {
+          display: 'none'
+        } : {}),
         attrs: {
           type: 'button',
-          disabled: !this.sortable || index === 0
+          disabled: !_this.sortable || index === 0
         },
-        class: {
+        class: _defineProperty({
           arrayListItem_btn: true,
-          'arrayListItem_orderBtn-top': true,
-          [ICONS_MAP.moveUp]: true
-        },
+          'arrayListItem_orderBtn-top': true
+        }, ICONS_MAP.moveUp, true),
         on: {
-          click: () => {
-            this.$emit('onArrayOperate', {
+          click: function click() {
+            _this.$emit('onArrayOperate', {
               command: 'moveUp',
               data: {
                 index: trueIndex
@@ -10041,22 +10321,20 @@ var ArrayOrderList = {
         }
       }), h('button', {
         // 配置不可排序不显示排序按钮
-        style: { ...(!this.sortable ? {
-            display: 'none'
-          } : {})
-        },
+        style: _objectSpread2({}, !_this.sortable ? {
+          display: 'none'
+        } : {}),
         attrs: {
           type: 'button',
-          disabled: !this.sortable || index === this.vNodeList.length - 1
+          disabled: !_this.sortable || index === _this.vNodeList.length - 1
         },
-        class: {
+        class: _defineProperty({
           arrayListItem_btn: true,
-          'arrayListItem_orderBtn-bottom': true,
-          [ICONS_MAP.moveDown]: true
-        },
+          'arrayListItem_orderBtn-bottom': true
+        }, ICONS_MAP.moveDown, true),
         on: {
-          click: () => {
-            this.$emit('onArrayOperate', {
+          click: function click() {
+            _this.$emit('onArrayOperate', {
               command: 'moveDown',
               data: {
                 index: trueIndex
@@ -10066,22 +10344,20 @@ var ArrayOrderList = {
         }
       }), h('button', {
         // 配置不可移除不显示移除按钮
-        style: { ...(!this.removable ? {
-            display: 'none'
-          } : {})
-        },
+        style: _objectSpread2({}, !_this.removable ? {
+          display: 'none'
+        } : {}),
         attrs: {
           type: 'button',
-          disabled: !this.canRemove
+          disabled: !_this.canRemove
         },
-        class: {
+        class: _defineProperty({
           arrayListItem_btn: true,
-          'arrayListItem_btn-delete': true,
-          [ICONS_MAP.close]: true
-        },
+          'arrayListItem_btn-delete': true
+        }, ICONS_MAP.close, true),
         on: {
-          click: () => {
-            this.$emit('onArrayOperate', {
+          click: function click() {
+            _this.$emit('onArrayOperate', {
               command: 'remove',
               data: {
                 index: trueIndex
@@ -10095,10 +10371,9 @@ var ArrayOrderList = {
         }
       }, [VnodeItem])]);
     }).concat([h('p', {
-      style: { ...(!this.canAdd ? {
-          display: 'none'
-        } : {})
-      },
+      style: _objectSpread2({}, !this.canAdd ? {
+        display: 'none'
+      } : {}),
       class: {
         arrayOrderList_bottomAddBtn: true
       }
@@ -10112,8 +10387,8 @@ var ArrayOrderList = {
         genFormBtn: true
       },
       on: {
-        click: () => {
-          this.$emit('onArrayOperate', {
+        click: function click() {
+          _this.$emit('onArrayOperate', {
             command: 'add'
           });
         }
@@ -10123,54 +10398,49 @@ var ArrayOrderList = {
       style: {
         marginRight: '5px'
       }
-    }), this.maxItems ? `( ${this.vNodeList.length} / ${this.maxItems} )` : ''])])]));
+    }), this.maxItems ? "( ".concat(this.vNodeList.length, " / ").concat(this.maxItems, " )") : ''])])]));
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/4/24 11:56.
- */
 var ArrayFieldNormal = {
   name: 'ArrayFieldNormal',
   functional: true,
-  props: { ...vueProps$1,
+  props: _objectSpread2(_objectSpread2({}, vueProps$1), {}, {
     itemsFormData: {
       type: Array // default: () => []
 
     }
-  },
+  }),
+  render: function render(h, context) {
+    var _context$props = context.props,
+        schema = _context$props.schema,
+        uiSchema = _context$props.uiSchema,
+        curNodePath = _context$props.curNodePath,
+        rootFormData = _context$props.rootFormData,
+        itemsFormData = _context$props.itemsFormData,
+        errorSchema = _context$props.errorSchema,
+        globalOptions = _context$props.globalOptions;
 
-  render(h, context) {
-    const {
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData,
-      itemsFormData,
-      errorSchema,
-      globalOptions
-    } = context.props;
-    const {
-      title,
-      description,
-      addable,
-      showIndexNumber,
-      sortable,
-      removable,
-      showTitle,
-      showDescription,
-      fieldClass,
-      fieldAttrs,
-      fieldStyle
-    } = getUiOptions({
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData
-    });
-    const arrayItemsVNodeList = itemsFormData.map((item, index) => {
-      const tempUiSchema = replaceArrayIndex({
+    var _getUiOptions = getUiOptions({
+      schema: schema,
+      uiSchema: uiSchema,
+      curNodePath: curNodePath,
+      rootFormData: rootFormData
+    }),
+        title = _getUiOptions.title,
+        description = _getUiOptions.description,
+        addable = _getUiOptions.addable,
+        showIndexNumber = _getUiOptions.showIndexNumber,
+        sortable = _getUiOptions.sortable,
+        removable = _getUiOptions.removable,
+        showTitle = _getUiOptions.showTitle,
+        showDescription = _getUiOptions.showDescription,
+        fieldClass = _getUiOptions.fieldClass,
+        fieldAttrs = _getUiOptions.fieldAttrs,
+        fieldStyle = _getUiOptions.fieldStyle;
+
+    var arrayItemsVNodeList = itemsFormData.map(function (item, index) {
+      var tempUiSchema = replaceArrayIndex({
         schema: schema.items,
         uiSchema: uiSchema.items
       }, index);
@@ -10178,77 +10448,67 @@ var ArrayFieldNormal = {
         key: item.key,
         vNode: h(SchemaField, {
           key: item.key,
-          props: { ...context.props,
+          props: _objectSpread2(_objectSpread2({}, context.props), {}, {
             schema: schema.items,
             required: ![].concat(schema.items.type).includes('null'),
-            uiSchema: { ...uiSchema.items,
-              ...tempUiSchema // 处理过 $index 的标识
-
-            },
+            uiSchema: _objectSpread2(_objectSpread2({}, uiSchema.items), tempUiSchema),
             errorSchema: errorSchema.items,
             curNodePath: computedCurPath(curNodePath, index)
-          }
+          })
         })
       };
     });
     return h(__vue_component__, {
       props: {
-        title,
-        description,
-        showTitle,
-        showDescription
+        title: title,
+        description: description,
+        showTitle: showTitle,
+        showDescription: showDescription
       },
-      class: { ...context.data.class,
-        ...fieldClass
-      },
+      class: _objectSpread2(_objectSpread2({}, context.data.class), fieldClass),
       attrs: fieldAttrs,
       style: fieldStyle
     }, [h(ArrayOrderList, {
       props: {
         vNodeList: arrayItemsVNodeList,
-        showIndexNumber,
-        addable,
-        sortable,
-        removable,
+        showIndexNumber: showIndexNumber,
+        addable: addable,
+        sortable: sortable,
+        removable: removable,
         maxItems: schema.maxItems,
         minItems: schema.minItems,
-        globalOptions
+        globalOptions: globalOptions
       },
       on: context.listeners
     })]);
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/4/24 11:56.
- */
 var ArrayFieldMultiSelect = {
   name: 'ArrayFieldMultiSelect',
   functional: true,
-  props: { ...vueProps$1
-  },
+  props: _objectSpread2({}, vueProps$1),
+  render: function render(h, context) {
+    var _context$props = context.props,
+        schema = _context$props.schema,
+        rootSchema = _context$props.rootSchema,
+        uiSchema = _context$props.uiSchema,
+        curNodePath = _context$props.curNodePath,
+        rootFormData = _context$props.rootFormData,
+        globalOptions = _context$props.globalOptions; // 这里需要索引当前节点，通过到schemaField组件的会统一处理
 
-  render(h, context) {
-    const {
-      schema,
-      rootSchema,
-      uiSchema,
-      curNodePath,
-      rootFormData,
-      globalOptions
-    } = context.props; // 这里需要索引当前节点，通过到schemaField组件的会统一处理
-
-    const itemsSchema = retrieveSchema(schema.items, rootSchema);
-    const enumOptions = optionsList(itemsSchema, uiSchema, curNodePath, rootFormData);
-    const widgetConfig = getWidgetConfig({
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData
-    }, () => ({
-      widget: globalOptions.WIDGET_MAP.common.checkboxGroup
-    })); // 存在枚举数据列表 传入 enumOptions
+    var itemsSchema = retrieveSchema(schema.items, rootSchema);
+    var enumOptions = optionsList(itemsSchema, uiSchema, curNodePath, rootFormData);
+    var widgetConfig = getWidgetConfig({
+      schema: schema,
+      uiSchema: uiSchema,
+      curNodePath: curNodePath,
+      rootFormData: rootFormData
+    }, function () {
+      return {
+        widget: globalOptions.WIDGET_MAP.common.checkboxGroup
+      };
+    }); // 存在枚举数据列表 传入 enumOptions
 
     widgetConfig.uiProps.multiple = true;
 
@@ -10256,39 +10516,33 @@ var ArrayFieldMultiSelect = {
       widgetConfig.uiProps.enumOptions = enumOptions;
     }
 
-    return h(Widget, { ...context.data,
-      props: { ...context.props,
-        ...widgetConfig
-      }
-    });
+    return h(Widget, _objectSpread2(_objectSpread2({}, context.data), {}, {
+      props: _objectSpread2(_objectSpread2({}, context.props), widgetConfig)
+    }));
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/4/24 11:56.
- */
 var ArrayFieldTuple = {
   name: 'ArrayFieldTuple',
-  props: { ...vueProps$1,
+  props: _objectSpread2(_objectSpread2({}, vueProps$1), {}, {
     itemsFormData: {
       type: Array,
-      default: () => []
+      default: function _default() {
+        return [];
+      }
     }
-  },
-
-  created() {
+  }),
+  created: function created() {
     this.fixItemsFormData();
   },
-
   methods: {
     // 兼容数据 长度不足的的场景
-    fixItemsFormData() {
-      const isNoArray = !Array.isArray(this.itemsFormData);
+    fixItemsFormData: function fixItemsFormData() {
+      var isNoArray = !Array.isArray(this.itemsFormData);
 
       if (isNoArray || this.itemsFormData.length < this.schema.items.length) {
         // 这里需要补齐默认数据，计算出需要的数据
-        const curSchemaState = getDefaultFormState(this.schema, undefined, this.rootSchema);
+        var curSchemaState = getDefaultFormState(this.schema, undefined, this.rootSchema);
 
         if (isNoArray) {
           // 数据修复 - 重置一个新的值
@@ -10309,51 +10563,53 @@ var ArrayFieldTuple = {
         }
       }
     }
-
   },
+  render: function render(h) {
+    var _this = this;
 
-  render(h) {
     if (!Array.isArray(this.itemsFormData)) return false;
-    const {
-      schema,
-      uiSchema,
-      errorSchema,
-      curNodePath,
-      globalOptions
-    } = this.$props;
-    const {
-      title,
-      description,
-      addable,
-      showIndexNumber,
-      sortable,
-      removable,
-      showTitle,
-      showDescription,
-      fieldClass,
-      fieldAttrs,
-      fieldStyle
-    } = getUiOptions({
-      schema,
-      uiSchema,
-      curNodePath,
+    var _this$$props = this.$props,
+        schema = _this$$props.schema,
+        uiSchema = _this$$props.uiSchema,
+        errorSchema = _this$$props.errorSchema,
+        curNodePath = _this$$props.curNodePath,
+        globalOptions = _this$$props.globalOptions;
+
+    var _getUiOptions = getUiOptions({
+      schema: schema,
+      uiSchema: uiSchema,
+      curNodePath: curNodePath,
       rootFormData: this.rootFormData
-    }); // 拆分为 tuple 和 additional
+    }),
+        title = _getUiOptions.title,
+        description = _getUiOptions.description,
+        addable = _getUiOptions.addable,
+        showIndexNumber = _getUiOptions.showIndexNumber,
+        sortable = _getUiOptions.sortable,
+        removable = _getUiOptions.removable,
+        showTitle = _getUiOptions.showTitle,
+        showDescription = _getUiOptions.showDescription,
+        fieldClass = _getUiOptions.fieldClass,
+        fieldAttrs = _getUiOptions.fieldAttrs,
+        fieldStyle = _getUiOptions.fieldStyle; // 拆分为 tuple 和 additional
 
-    const cutOfArr = cutOff(this.itemsFormData, this.schema.items.length - 1);
-    const tupleVnodeArr = cutOfArr[0].map((item, index) => h(SchemaField, {
-      key: item.key,
-      props: { ...this.$props,
-        required: ![].concat(schema.items[index].type).includes('null'),
-        schema: schema.items[index],
-        uiSchema: uiSchema.items ? uiSchema.items[index] : {},
-        errorSchema: errorSchema.items ? errorSchema.items[index] : {},
-        curNodePath: computedCurPath(curNodePath, index)
-      }
-    })); // 通过order组件做可排序处理
 
-    const additionalVnodeArr = cutOfArr[1].map((item, index) => {
-      const tempUiSchema = replaceArrayIndex({
+    var cutOfArr = cutOff(this.itemsFormData, this.schema.items.length - 1);
+    var tupleVnodeArr = cutOfArr[0].map(function (item, index) {
+      return h(SchemaField, {
+        key: item.key,
+        props: _objectSpread2(_objectSpread2({}, _this.$props), {}, {
+          required: ![].concat(schema.items[index].type).includes('null'),
+          schema: schema.items[index],
+          uiSchema: uiSchema.items ? uiSchema.items[index] : {},
+          errorSchema: errorSchema.items ? errorSchema.items[index] : {},
+          curNodePath: computedCurPath(curNodePath, index)
+        })
+      });
+    }); // 通过order组件做可排序处理
+
+    var additionalVnodeArr = cutOfArr[1].map(function (item, index) {
+      var tempUiSchema = replaceArrayIndex({
         schema: schema.additionalItems,
         uiSchema: uiSchema.additionalItems
       }, index);
@@ -10361,142 +10617,124 @@ var ArrayFieldTuple = {
         key: item.key,
         vNode: h(SchemaField, {
           key: item.key,
-          props: { ...this.$props,
+          props: _objectSpread2(_objectSpread2({}, _this.$props), {}, {
             schema: schema.additionalItems,
             required: ![].concat(schema.additionalItems.type).includes('null'),
-            uiSchema: { ...uiSchema.additionalItems,
-              ...tempUiSchema
-            },
+            uiSchema: _objectSpread2(_objectSpread2({}, uiSchema.additionalItems), tempUiSchema),
             errorSchema: errorSchema.additionalItems,
-            curNodePath: computedCurPath(this.curNodePath, index + schema.items.length)
-          }
+            curNodePath: computedCurPath(_this.curNodePath, index + schema.items.length)
+          })
         })
       };
     }); // 是否可添加同时受限于 additionalItems 属性
 
-    const trueAddable = (addable === undefined ? true : addable) && allowAdditionalItems(this.schema); // 默认循环固定配置的数据 长度外的使用ArrayOrderList渲染
+    var trueAddable = (addable === undefined ? true : addable) && allowAdditionalItems(this.schema); // 默认循环固定配置的数据 长度外的使用ArrayOrderList渲染
 
     return h(__vue_component__, {
       props: {
-        title,
-        description,
-        showTitle,
-        showDescription
+        title: title,
+        description: description,
+        showTitle: showTitle,
+        showDescription: showDescription
       },
       class: fieldClass,
       attrs: fieldAttrs,
       style: fieldStyle
-    }, [// 先显示Tuple固定项
-    ...tupleVnodeArr, // additional items
+    }, [].concat(_toConsumableArray(tupleVnodeArr), [// additional items
     h(ArrayOrderList, {
       props: {
         vNodeList: additionalVnodeArr,
         tupleItemsLength: schema.items.length,
         addable: trueAddable,
-        showIndexNumber,
-        sortable,
-        removable,
+        showIndexNumber: showIndexNumber,
+        sortable: sortable,
+        removable: removable,
         maxItems: schema.maxItems,
         minItems: schema.minItems,
-        globalOptions
+        globalOptions: globalOptions
       },
       on: this.$listeners
-    })]);
+    })]));
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/9/16 10:25.
- */
 var ArrayFieldSpecialFormat = {
   name: 'ArrayFieldSpecialFormat',
   props: vueProps$1,
   functional: true,
-
-  render(h, context) {
-    const {
-      schema,
-      uiSchema,
-      curNodePath,
-      rootFormData,
-      globalOptions
-    } = context.props;
-    const widgetConfig = getWidgetConfig({
-      schema: {
-        'ui:widget': globalOptions.WIDGET_MAP.formats[schema.format],
-        ...schema
-      },
-      uiSchema,
-      curNodePath,
-      rootFormData
+  render: function render(h, context) {
+    var _context$props = context.props,
+        schema = _context$props.schema,
+        uiSchema = _context$props.uiSchema,
+        curNodePath = _context$props.curNodePath,
+        rootFormData = _context$props.rootFormData,
+        globalOptions = _context$props.globalOptions;
+    var widgetConfig = getWidgetConfig({
+      schema: _objectSpread2({
+        'ui:widget': globalOptions.WIDGET_MAP.formats[schema.format]
+      }, schema),
+      uiSchema: uiSchema,
+      curNodePath: curNodePath,
+      rootFormData: rootFormData
     });
-    return h(Widget, { ...context.data,
-      props: { ...context.props,
-        ...widgetConfig
-      }
-    });
+    return h(Widget, _objectSpread2(_objectSpread2({}, context.data), {}, {
+      props: _objectSpread2(_objectSpread2({}, context.props), widgetConfig)
+    }));
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/4/24 11:23.
- */
 var ArrayField = {
   name: 'ArrayField',
   props: vueProps$1,
-
-  data() {
+  data: function data() {
     return {
       // 通过维护一份key，一份值 来解决list key的问题
-      formKeys: this.getCuFormData().map(() => genId())
+      formKeys: this.getCuFormData().map(function () {
+        return genId();
+      })
     };
   },
-
   computed: {
-    itemsFormData() {
-      const formKeys = this.$data.formKeys;
-      return this.curFormData.map((item, index) => ({
-        key: formKeys[index],
-        value: item
-      }));
+    itemsFormData: function itemsFormData() {
+      var formKeys = this.$data.formKeys;
+      return this.curFormData.map(function (item, index) {
+        return {
+          key: formKeys[index],
+          value: item
+        };
+      });
     },
-
-    curFormData() {
+    curFormData: function curFormData() {
       return this.getCuFormData();
     }
-
   },
   watch: {
-    curFormData(newVal, oldVal) {
+    curFormData: function curFormData(newVal, oldVal) {
       // 引用类型，当值不相等，说明是被重新赋值
       if (newVal !== oldVal && Array.isArray(newVal)) {
-        this.formKeys = newVal.map(() => genId());
+        this.formKeys = newVal.map(function () {
+          return genId();
+        });
       }
     }
-
   },
   methods: {
     // 获取当前的值
-    getCuFormData() {
-      const {
-        rootFormData,
-        curNodePath
-      } = this.$props;
-      const value = getPathVal$1(rootFormData, curNodePath);
+    getCuFormData: function getCuFormData() {
+      var _this$$props = this.$props,
+          rootFormData = _this$$props.rootFormData,
+          curNodePath = _this$$props.curNodePath;
+      var value = getPathVal$1(rootFormData, curNodePath);
       if (Array.isArray(value)) return value;
       console.error('error: type array，值必须为 array 类型');
       return [];
     },
-
     // 获取一个新item
-    getNewFormDataRow() {
-      const {
-        schema,
-        rootSchema
-      } = this.$props;
-      let itemSchema = schema.items; // https://json-schema.org/understanding-json-schema/reference/array.html#tuple-validation
+    getNewFormDataRow: function getNewFormDataRow() {
+      var _this$$props2 = this.$props,
+          schema = _this$$props2.schema,
+          rootSchema = _this$$props2.rootSchema;
+      var itemSchema = schema.items; // https://json-schema.org/understanding-json-schema/reference/array.html#tuple-validation
       // 数组为项的集合搭配additionalItems属性需要特殊处理
 
       if (isFixedItems(this.schema) && allowAdditionalItems(this.schema)) {
@@ -10505,60 +10743,46 @@ var ArrayField = {
 
       return getDefaultFormState(itemSchema, undefined, rootSchema);
     },
-
     // 数组排序相关操作
-    handleArrayOperate({
-      command,
-      data
-    }) {
+    handleArrayOperate: function handleArrayOperate(_ref) {
+      var command = _ref.command,
+          data = _ref.data;
       // 统一处理数组数据的 新增，删除，排序等变更
-      const strategyMap = {
-        moveUp(target, {
-          index
-        }) {
+      var strategyMap = {
+        moveUp: function moveUp(target, _ref2) {
+          var index = _ref2.index;
           moveUpAt(target, index);
         },
-
-        moveDown(target, {
-          index
-        }) {
+        moveDown: function moveDown(target, _ref3) {
+          var index = _ref3.index;
           moveDownAt(target, index);
         },
-
-        remove(target, {
-          index
-        }) {
+        remove: function remove(target, _ref4) {
+          var index = _ref4.index;
           removeAt(target, index);
         },
-
-        add(target, {
-          newRowData
-        }) {
+        add: function add(target, _ref5) {
+          var newRowData = _ref5.newRowData;
           target.push(newRowData);
         },
-
-        batchPush(target, {
-          pushArray
-        }) {
-          pushArray.forEach(item => {
+        batchPush: function batchPush(target, _ref6) {
+          var pushArray = _ref6.pushArray;
+          pushArray.forEach(function (item) {
             target.push(item);
           });
         },
-
-        setNewTarget(target, {
-          formData,
-          nodePath,
-          newTarget
-        }) {
+        setNewTarget: function setNewTarget(target, _ref7) {
+          var formData = _ref7.formData,
+              nodePath = _ref7.nodePath,
+              newTarget = _ref7.newTarget;
           setPathVal(formData, nodePath, newTarget);
         }
-
       };
-      const curStrategy = strategyMap[command];
+      var curStrategy = strategyMap[command];
 
       if (curStrategy) {
-        let formDataPrams = data;
-        let keysParams = data;
+        var formDataPrams = data;
+        var keysParams = data;
 
         if (command === 'add') {
           // 单个添加
@@ -10571,7 +10795,9 @@ var ArrayField = {
         } else if (command === 'batchPush') {
           // 批量添加
           keysParams = {
-            pushArray: formDataPrams.pushArray.map(item => genId())
+            pushArray: formDataPrams.pushArray.map(function (item) {
+              return genId();
+            })
           };
         } else if (command === 'setNewTarget') {
           // 设置
@@ -10583,7 +10809,9 @@ var ArrayField = {
           keysParams = {
             formData: this.$data,
             nodePath: 'formKeys',
-            newTarget: formDataPrams.newTarget.map(item => genId())
+            newTarget: formDataPrams.newTarget.map(function (item) {
+              return genId();
+            })
           };
         } // 同步修改 formData keys
 
@@ -10592,25 +10820,22 @@ var ArrayField = {
 
         curStrategy.apply(this, [this.curFormData, formDataPrams]);
       } else {
-        throw new Error(`错误 - 未知的操作：[${command}]`);
+        throw new Error("\u9519\u8BEF - \u672A\u77E5\u7684\u64CD\u4F5C\uFF1A[".concat(command, "]"));
       }
     }
-
   },
-
-  render(h) {
-    const self = this;
-    const {
-      schema,
-      uiSchema,
-      rootSchema,
-      rootFormData,
-      curNodePath,
-      globalOptions
-    } = this.$props;
+  render: function render(h) {
+    var self = this;
+    var _this$$props3 = this.$props,
+        schema = _this$$props3.schema,
+        uiSchema = _this$$props3.uiSchema,
+        rootSchema = _this$$props3.rootSchema,
+        rootFormData = _this$$props3.rootFormData,
+        curNodePath = _this$$props3.curNodePath,
+        globalOptions = _this$$props3.globalOptions;
 
     if (!schema.hasOwnProperty('items')) {
-      throw new Error(`[${schema}] 请先定义 items属性`);
+      throw new Error("[".concat(schema, "] \u8BF7\u5148\u5B9A\u4E49 items\u5C5E\u6027"));
     } // 多选类型
 
 
@@ -10618,9 +10843,7 @@ var ArrayField = {
       // item 为枚举固定值
       return h(ArrayFieldMultiSelect, {
         props: this.$props,
-        class: {
-          [lowerCase(ArrayFieldMultiSelect.name)]: true
-        }
+        class: _defineProperty({}, lowerCase(ArrayFieldMultiSelect.name), true)
       });
     } // 特殊处理 date datetime time url-upload
     // array 支持配置 ui:widget
@@ -10630,23 +10853,18 @@ var ArrayField = {
     if (schema.format || schema['ui:widget'] || uiSchema['ui:widget']) {
       return h(ArrayFieldSpecialFormat, {
         props: this.$props,
-        class: {
-          [lowerCase(ArrayFieldSpecialFormat.name)]: true
-        }
+        class: _defineProperty({}, lowerCase(ArrayFieldSpecialFormat.name), true)
       });
     } // https://json-schema.org/understanding-json-schema/reference/array.html#list-validation
     // https://json-schema.org/understanding-json-schema/reference/array.html#tuple-validation
 
 
-    const CurrentField = isFixedItems(schema) ? ArrayFieldTuple : ArrayFieldNormal;
+    var CurrentField = isFixedItems(schema) ? ArrayFieldTuple : ArrayFieldNormal;
     return h('div', [h(CurrentField, {
-      props: {
-        itemsFormData: this.itemsFormData,
-        ...this.$props
-      },
-      class: {
-        [lowerCase(CurrentField.name)]: true
-      },
+      props: _objectSpread2({
+        itemsFormData: this.itemsFormData
+      }, this.$props),
+      class: _defineProperty({}, lowerCase(CurrentField.name), true),
       on: {
         onArrayOperate: this.handleArrayOperate
       }
@@ -10658,27 +10876,27 @@ var ArrayField = {
         'validateWidget-array': true
       },
       props: {
-        schema: Object.entries(self.$props.schema).reduce((preVal, [key, value]) => {
+        schema: Object.entries(self.$props.schema).reduce(function (preVal, _ref8) {
+          var _ref9 = _slicedToArray(_ref8, 2),
+              key = _ref9[0],
+              value = _ref9[1];
+
           if (key !== 'items') preVal[key] = value;
           return preVal;
         }, {}),
-        uiSchema,
+        uiSchema: uiSchema,
         errorSchema: this.errorSchema,
-        curNodePath,
-        rootFormData,
-        globalOptions
+        curNodePath: curNodePath,
+        rootFormData: rootFormData,
+        globalOptions: globalOptions
       }
     }) : null]);
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/5/19 10:15 下午.
- */
 var SelectLinkageField = {
   name: 'SelectLinkageField',
-  props: { ...vueProps$1,
+  props: _objectSpread2(_objectSpread2({}, vueProps$1), {}, {
     combiningType: {
       type: String,
       default: 'anyOf' // anyOf oneOf
@@ -10688,46 +10906,47 @@ var SelectLinkageField = {
       type: Array,
       require: true
     }
-  },
-
-  data() {
-    const curSelectIndex = this.computedCurSelectIndexByFormData(getPathVal$1(this.rootFormData, this.curNodePath));
+  }),
+  data: function data() {
+    var curSelectIndex = this.computedCurSelectIndexByFormData(getPathVal$1(this.rootFormData, this.curNodePath));
     return {
-      curSelectIndex
+      curSelectIndex: curSelectIndex
     };
   },
-
   methods: {
-    computedCurSelectIndexByFormData(formData) {
-      const index = getMatchingOption(formData, this.selectList, this.rootSchema);
+    computedCurSelectIndexByFormData: function computedCurSelectIndexByFormData(formData) {
+      var index = getMatchingOption(formData, this.selectList, this.rootSchema);
       if (index !== 0) return index; // 找不到默认等于原本的值
 
       return this.curSelectIndex || 0;
     },
-
     // 下拉选项 VNode
-    getSelectBoxVNode() {
+    getSelectBoxVNode: function getSelectBoxVNode() {
+      var _this = this;
+
       // 下拉选项参数
-      const selectWidgetConfig = getWidgetConfig({
-        schema: this.schema[`${this.combiningType}Select`] || {},
+      var selectWidgetConfig = getWidgetConfig({
+        schema: this.schema["".concat(this.combiningType, "Select")] || {},
         // 扩展 oneOfSelect,anyOfSelect字段
-        uiSchema: this.uiSchema[`${this.combiningType}Select`] || {},
+        uiSchema: this.uiSchema["".concat(this.combiningType, "Select")] || {},
         // 通过 uiSchema['oneOf'] 配置ui信息
         curNodePath: this.curNodePath,
         rootFormData: this.rootFormData
-      }, () => ({
-        // 枚举参数
-        widget: 'SelectWidget'
-      })); // title description 回退到 schema 配置，但这里不使用 uiSchema配置
+      }, function () {
+        return {
+          // 枚举参数
+          widget: 'SelectWidget'
+        };
+      }); // title description 回退到 schema 配置，但这里不使用 uiSchema配置
       // select ui配置需要使用 (oneOf|anyOf)Select
 
       selectWidgetConfig.label = selectWidgetConfig.label || this.schema.title;
       selectWidgetConfig.description = selectWidgetConfig.description || this.schema.description; // 下拉列表枚举值
 
       if (!selectWidgetConfig.uiProps.enumOptions) {
-        const uiSchemaSelectList = this.uiSchema[this.combiningType] || [];
-        selectWidgetConfig.uiProps.enumOptions = this.selectList.map((option, index) => {
-          const curUiOptions = getUiOptions({
+        var uiSchemaSelectList = this.uiSchema[this.combiningType] || [];
+        selectWidgetConfig.uiProps.enumOptions = this.selectList.map(function (option, index) {
+          var curUiOptions = getUiOptions({
             schema: option,
             uiSchema: uiSchemaSelectList[index],
             containsSpec: false // curNodePath: this.curNodePath,
@@ -10735,7 +10954,7 @@ var SelectLinkageField = {
 
           });
           return {
-            label: curUiOptions.title || `选项 ${index + 1}`,
+            label: curUiOptions.title || "\u9009\u9879 ".concat(index + 1),
             value: index
           };
         });
@@ -10744,42 +10963,38 @@ var SelectLinkageField = {
 
 
       return this.$createElement(Widget, {
-        key: `fieldSelect_${this.combiningType}`,
-        class: {
-          [`fieldSelect_${this.combiningType}`]: true
-        },
-        props: {
+        key: "fieldSelect_".concat(this.combiningType),
+        class: _defineProperty({}, "fieldSelect_".concat(this.combiningType), true),
+        props: _objectSpread2({
           isFormData: false,
           curValue: this.curSelectIndex,
-          globalOptions: this.globalOptions,
-          ...selectWidgetConfig
-        },
+          globalOptions: this.globalOptions
+        }, selectWidgetConfig),
         on: {
-          onChange: event => {
-            this.curSelectIndex = event;
+          onChange: function onChange(event) {
+            _this.curSelectIndex = event;
           }
         }
       });
     }
-
   },
   watch: {
     // 对象 切换了select
     // 如果object 类型 option有添加属性 这里做移除
     // 对新option计算默认值
-    curSelectIndex(newVal, oldVal) {
-      const curFormData = getPathVal$1(this.rootFormData, this.curNodePath); // 计算出 新选项默认值
+    curSelectIndex: function curSelectIndex(newVal, oldVal) {
+      var curFormData = getPathVal$1(this.rootFormData, this.curNodePath); // 计算出 新选项默认值
 
-      const newOptionData = getDefaultFormState(this.selectList[newVal], undefined, this.rootSchema);
-      const hasOwn = Object.prototype.hasOwnProperty; // 移除旧key
+      var newOptionData = getDefaultFormState(this.selectList[newVal], undefined, this.rootSchema);
+      var hasOwn = Object.prototype.hasOwnProperty; // 移除旧key
 
       if (isObject(curFormData)) {
-        const oldSelectSchema = retrieveSchema(this.selectList[oldVal], this.rootSchema);
+        var oldSelectSchema = retrieveSchema(this.selectList[oldVal], this.rootSchema);
 
         if (getSchemaType(oldSelectSchema) === 'object') {
           // 移除旧schema添加的属性
           // Object.keys(oldSelectSchema.properties)
-          for (const key in oldSelectSchema.properties) {
+          for (var key in oldSelectSchema.properties) {
             if (hasOwn.call(oldSelectSchema.properties, key) && !hasOwn.call(newOptionData, key)) {
               deletePathVal(curFormData, key); // delete curFormData[key];
             }
@@ -10789,7 +11004,11 @@ var SelectLinkageField = {
 
 
       if (isObject(newOptionData)) {
-        Object.entries(newOptionData).forEach(([key, value]) => {
+        Object.entries(newOptionData).forEach(function (_ref) {
+          var _ref2 = _slicedToArray(_ref, 2),
+              key = _ref2[0],
+              value = _ref2[1];
+
           if (value !== undefined) {
             setPathVal(curFormData, key, value);
           }
@@ -10798,96 +11017,88 @@ var SelectLinkageField = {
         setPathVal(this.rootFormData, this.curNodePath, newOptionData || curFormData);
       }
     }
-
   },
+  render: function render(h) {
+    var _this2 = this,
+        _class4;
 
-  render(h) {
-    const {
-      curNodePath
-    } = this.$props;
-    const pathClassName = nodePath2ClassName(curNodePath); // object 需要保持原有属性，如果存在原有属性这里单独渲染
+    var curNodePath = this.$props.curNodePath;
+    var pathClassName = nodePath2ClassName(curNodePath); // object 需要保持原有属性，如果存在原有属性这里单独渲染
 
-    let originVNode = null;
-    const isTypeObject = this.schema.type === 'object' || this.schema.properties;
+    var originVNode = null;
+    var isTypeObject = this.schema.type === 'object' || this.schema.properties;
 
     if (isTypeObject && !isEmptyObject(this.schema.properties)) {
-      const origSchema = Object.assign({}, this.schema);
+      var _class2;
+
+      var origSchema = Object.assign({}, this.schema);
       delete origSchema[this.combiningType];
       originVNode = h(SchemaField, {
-        key: `origin_${this.combiningType}`,
-        class: {
-          [`${this.combiningType}_originBox`]: true,
-          [`${pathClassName}-originBox`]: true
-        },
-        props: { ...this.$props,
+        key: "origin_".concat(this.combiningType),
+        class: (_class2 = {}, _defineProperty(_class2, "".concat(this.combiningType, "_originBox"), true), _defineProperty(_class2, "".concat(pathClassName, "-originBox"), true), _class2),
+        props: _objectSpread2(_objectSpread2({}, this.$props), {}, {
           schema: origSchema // needValidFieldGroup: false // 单独校验，这里无需处理
 
-        }
+        })
       });
     } // 选择附加的节点
 
 
-    const childrenVNodeList = [this.getSelectBoxVNode()]; // 当前选中的 oneOf 附加的节点
+    var childrenVNodeList = [this.getSelectBoxVNode()]; // 当前选中的 oneOf 附加的节点
 
-    let curSelectSchema = this.selectList[this.curSelectIndex];
+    var curSelectSchema = this.selectList[this.curSelectIndex];
 
     if (curSelectSchema) {
       // 覆盖父级的属性
-      const {
-        // eslint-disable-next-line no-unused-vars
-        properties,
-        // eslint-disable-next-line no-unused-vars
-        [this.combiningType]: combiningType,
-        // eslint-disable-next-line no-unused-vars
-        [`${this.combiningType}Select`]: combiningTypeSelect,
-        ...parentSchema
-      } = this.schema;
+      var _this$schema = this.schema,
+          _this$combiningType = this.combiningType,
+          _ref3 = "".concat(this.combiningType, "Select"),
+          properties = _this$schema.properties,
+          combiningType = _this$schema[_this$combiningType],
+          combiningTypeSelect = _this$schema[_ref3],
+          parentSchema = _objectWithoutProperties(_this$schema, ["properties", _this$combiningType, _ref3].map(_toPropertyKey));
+
       curSelectSchema = Object.assign({}, parentSchema, curSelectSchema); // 当前节点的ui err配置，用来支持所有选项的统一配置
       // 取出 oneOf anyOf 同级配置，然后再合并到 当前选中的schema中
 
-      const userUiOptions = filterObject(getUiOptions({
+      var userUiOptions = filterObject(getUiOptions({
         schema: this.schema,
         uiSchema: this.uiSchema,
         containsSpec: false,
-        curNodePath,
+        curNodePath: curNodePath,
         rootFormData: this.rootFormData
-      }), key => key === this.combiningType ? undefined : `ui:${key}`);
-      const userErrOptions = filterObject(getUserErrOptions({
+      }), function (key) {
+        return key === _this2.combiningType ? undefined : "ui:".concat(key);
+      });
+      var userErrOptions = filterObject(getUserErrOptions({
         schema: this.schema,
         uiSchema: this.uiSchema,
         errorSchema: this.errorSchema
-      }), key => key === this.combiningType ? undefined : `err:${key}`);
+      }), function (key) {
+        return key === _this2.combiningType ? undefined : "err:".concat(key);
+      });
       childrenVNodeList.push(h(SchemaField, {
-        key: `appendSchema_${this.combiningType}`,
-        props: { ...this.$props,
-          schema: {
+        key: "appendSchema_".concat(this.combiningType),
+        props: _objectSpread2(_objectSpread2({}, this.$props), {}, {
+          schema: _objectSpread2({
             'ui:showTitle': false,
             // 默认不显示title
-            'ui:showDescription': false,
-            // 默认不显示描述
-            ...curSelectSchema
-          },
+            'ui:showDescription': false
+          }, curSelectSchema),
           required: this.required,
-          uiSchema: { ...userUiOptions,
-            // 合并oneOf 级的配置
-            ...(this.uiSchema[this.combiningType] || [])[this.curSelectIndex]
-          },
-          errorSchema: { ...userErrOptions,
-            // 合并oneOf 级的配置
-            ...(this.errorSchema[this.combiningType] || [])[this.curSelectIndex]
-          } // needValidFieldGroup: false // 单独校验，这里无需处理
+          uiSchema: _objectSpread2(_objectSpread2({}, userUiOptions), (this.uiSchema[this.combiningType] || [])[this.curSelectIndex]),
+          errorSchema: _objectSpread2(_objectSpread2({}, userErrOptions), (this.errorSchema[this.combiningType] || [])[this.curSelectIndex]) // needValidFieldGroup: false // 单独校验，这里无需处理
 
-        }
+        })
       }));
     } // oneOf 校验 VNode
 
 
     childrenVNodeList.push(h(Widget, {
-      key: `validateWidget-${this.combiningType}`,
-      class: {
-        validateWidget: true,
-        [`validateWidget-${this.combiningType}`]: true
-      },
+      key: "validateWidget-".concat(this.combiningType),
+      class: _defineProperty({
+        validateWidget: true
+      }, "validateWidget-".concat(this.combiningType), true),
       props: {
         schema: this.schema,
         uiSchema: this.uiSchema,
@@ -10898,66 +11109,53 @@ var SelectLinkageField = {
       }
     }));
     return h('div', [originVNode, h('div', {
-      key: `appendBox_${this.combiningType}`,
-      class: {
-        appendCombining_box: true,
-        [`${this.combiningType}_appendBox`]: true,
-        [`${pathClassName}-appendBox`]: true
-      }
+      key: "appendBox_".concat(this.combiningType),
+      class: (_class4 = {
+        appendCombining_box: true
+      }, _defineProperty(_class4, "".concat(this.combiningType, "_appendBox"), true), _defineProperty(_class4, "".concat(pathClassName, "-appendBox"), true), _class4)
     }, childrenVNodeList)]);
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/5/19 9:49 下午.
- */
 var AnyOfField = {
   name: 'AnyOfField',
   functional: true,
+  render: function render(h, context) {
+    var _context$data = context.data,
+        props = _context$data.props,
+        otherData = _objectWithoutProperties(_context$data, ["props"]);
 
-  render(h, context) {
-    const {
-      props,
-      ...otherData
-    } = context.data;
-    return h(SelectLinkageField, { ...otherData,
-      props: { ...props,
+    return h(SelectLinkageField, _objectSpread2(_objectSpread2({}, otherData), {}, {
+      props: _objectSpread2(_objectSpread2({}, props), {}, {
         combiningType: 'anyOf',
         selectList: props.schema.anyOf
-      }
-    }, context.children);
+      })
+    }), context.children);
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/5/19 9:49 下午.
- */
 var OneOfField = {
   name: 'oneOfField',
   functional: true,
+  render: function render(h, context) {
+    var _context$data = context.data,
+        props = _context$data.props,
+        otherData = _objectWithoutProperties(_context$data, ["props"]);
 
-  render(h, context) {
-    const {
-      props,
-      ...otherData
-    } = context.data;
-    return h(SelectLinkageField, { ...otherData,
-      props: { ...props,
+    return h(SelectLinkageField, _objectSpread2(_objectSpread2({}, otherData), {}, {
+      props: _objectSpread2(_objectSpread2({}, props), {}, {
         combiningType: 'oneOf',
         selectList: props.schema.oneOf
-      }
-    }, context.children);
+      })
+    }), context.children);
   }
-
 };
 
 /**
  * Created by Liu.Jun on 2020/4/20 9:55 下午.
  */
 
-const FIELDS_MAPS = {
+var FIELDS_MAPS = {
   array: ArrayField,
   boolean: BooleanField,
   integer: IntegerField,
@@ -10965,91 +11163,77 @@ const FIELDS_MAPS = {
   object: ObjectField,
   string: StringField,
   null: {
-    render() {
+    render: function render() {
       return null;
     }
-
   },
   anyOf: AnyOfField,
   oneOf: OneOfField
 };
 
-/**
- * Created by Liu.Jun on 2020/4/20 9:55 下午.
- */
 var SchemaField = {
   name: 'SchemaField',
   props: vueProps$1,
   functional: true,
+  render: function render(h, context) {
+    var _objectSpread2$1;
 
-  render(h, context) {
-    const props = context.props;
-    const {
-      rootSchema
-    } = props; // 目前不支持schema依赖和additionalProperties 展示不需要传递formData
+    var props = context.props;
+    var rootSchema = props.rootSchema; // 目前不支持schema依赖和additionalProperties 展示不需要传递formData
     // const schema = retrieveSchema(props.schema, rootSchema, formData);
 
-    const schema = retrieveSchema(props.schema, rootSchema); // 当前参数
+    var schema = retrieveSchema(props.schema, rootSchema); // 当前参数
 
-    const curProps = { ...props,
-      schema
-    }; // 空数据
+    var curProps = _objectSpread2(_objectSpread2({}, props), {}, {
+      schema: schema
+    }); // 空数据
+
 
     if (Object.keys(schema).length === 0) {
       return null;
     } // 获取节点Ui配置渲染field组件
 
 
-    const {
-      field: fieldComponent,
-      fieldProps
-    } = getUiField(FIELDS_MAPS, curProps); // hidden
+    var _getUiField = getUiField(FIELDS_MAPS, curProps),
+        fieldComponent = _getUiField.field,
+        fieldProps = _getUiField.fieldProps; // hidden
 
-    const hiddenWidget = isHiddenWidget({
-      schema,
+
+    var hiddenWidget = isHiddenWidget({
+      schema: schema,
       uiSchema: props.uiSchema,
       curNodePath: props.curNodePath,
       rootFormData: props.rootFormData
     });
-    const pathClassName = nodePath2ClassName(props.curNodePath);
+    var pathClassName = nodePath2ClassName(props.curNodePath);
 
     if (schema.anyOf && schema.anyOf.length > 0 && !isSelect(schema)) {
+      var _class;
+
       // anyOf
       return h(FIELDS_MAPS.anyOf, {
-        class: {
-          [`${pathClassName}-anyOf`]: true,
-          fieldItem: true,
-          anyOfField: true
-        },
+        class: (_class = {}, _defineProperty(_class, "".concat(pathClassName, "-anyOf"), true), _defineProperty(_class, "fieldItem", true), _defineProperty(_class, "anyOfField", true), _class),
         props: curProps
       });
     }
 
     if (schema.oneOf && schema.oneOf.length > 0 && !isSelect(schema)) {
+      var _class2;
+
       // oneOf
       return h(FIELDS_MAPS.oneOf, {
-        class: {
-          [`${pathClassName}-oneOf`]: true,
-          fieldItem: true,
-          oneOfField: true
-        },
+        class: (_class2 = {}, _defineProperty(_class2, "".concat(pathClassName, "-oneOf"), true), _defineProperty(_class2, "fieldItem", true), _defineProperty(_class2, "oneOfField", true), _class2),
         props: curProps
       });
     }
 
     return fieldComponent && !hiddenWidget ? h(fieldComponent, {
-      props: { ...curProps,
-        fieldProps
-      },
-      class: { ...context.data.class,
-        [lowerCase(fieldComponent.name) || fieldComponent]: true,
-        hiddenWidget,
-        fieldItem: true,
-        [pathClassName]: true
-      }
+      props: _objectSpread2(_objectSpread2({}, curProps), {}, {
+        fieldProps: fieldProps
+      }),
+      class: _objectSpread2(_objectSpread2({}, context.data.class), {}, (_objectSpread2$1 = {}, _defineProperty(_objectSpread2$1, lowerCase(fieldComponent.name) || fieldComponent, true), _defineProperty(_objectSpread2$1, "hiddenWidget", hiddenWidget), _defineProperty(_objectSpread2$1, "fieldItem", true), _defineProperty(_objectSpread2$1, pathClassName, true), _objectSpread2$1))
     }) : null;
   }
-
 };
 
 function styleInject(css, ref) {
@@ -11082,96 +11266,86 @@ function styleInject(css, ref) {
 var css_248z = ".genFromComponent{font-size:14px;line-height:1;word-wrap:break-word;word-break:break-word;padding:0;margin:0}.genFromComponent a,.genFromComponent h1,.genFromComponent h2,.genFromComponent h3,.genFromComponent li,.genFromComponent p,.genFromComponent ul{font-size:14px}.genFromComponent .genFormBtn{display:inline-block;line-height:1;white-space:nowrap;cursor:pointer;background:#fff;border:1px solid #dcdfe6;color:#606266;-webkit-appearance:none;text-align:center;-webkit-box-sizing:border-box;box-sizing:border-box;outline:none;margin:0;-webkit-transition:.1s;transition:.1s;font-weight:500;-moz-user-select:none;-webkit-user-select:none;-ms-user-select:none;padding:12px 20px;font-size:14px;border-radius:4px}.genFromComponent .genFormBtn.is-plain:focus,.genFromComponent .genFormBtn.is-plain:hover{background:#fff;border-color:#409eff;color:#409eff}.genFromComponent .hiddenWidget{display:none}.genFromComponent .fieldGroupWrap+.fieldGroupWrap .fieldGroupWrap_title{margin-top:20px}.genFromComponent .fieldGroupWrap_title{position:relative;display:block;width:100%;line-height:26px;margin-bottom:8px;font-size:15px;font-weight:700;border:0}.genFromComponent .fieldGroupWrap_des{font-size:12px;line-height:20px;margin-bottom:10px;color:#999}.genFromComponent .genFromWidget_des{font-size:12px;line-height:20px;margin-bottom:2px;color:#999;text-align:left}.genFromComponent .formItemErrorBox{color:#ff5757;padding-top:2px;position:absolute;top:100%;left:0;display:-webkit-box!important;line-height:16px;text-overflow:ellipsis;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:1;white-space:normal;font-size:12px;text-align:left}.genFromComponent .genFormItemRequired:before{content:\"*\";color:#f56c6c;margin-right:4px}.genFromComponent .appendCombining_box{margin-bottom:22px}.genFromComponent .appendCombining_box .appendCombining_box{margin-bottom:10px}.genFromComponent .appendCombining_box{padding:10px;background:hsla(0,0%,94.9%,.8);-webkit-box-shadow:0 3px 1px -2px rgba(0,0,0,.2),0 0 3px 1px rgba(0,0,0,.1);box-shadow:0 3px 1px -2px rgba(0,0,0,.2),0 0 3px 1px rgba(0,0,0,.1)}.genFromComponent .validateWidget{margin-bottom:0;width:100%!important;-ms-flex-preferred-size:100%!important;flex-basis:100%!important}.genFromComponent .validateWidget .formItemErrorBox{padding:5px 0;position:relative}.genFromComponent .arrayField{margin-bottom:22px}.genFromComponent .arrayField .arrayField{margin-bottom:10px}.genFromComponent .arrayOrderList{background:hsla(0,0%,94.9%,.8);-webkit-box-shadow:0 3px 1px -2px rgba(0,0,0,.2),0 0 3px 1px rgba(0,0,0,.1);box-shadow:0 3px 1px -2px rgba(0,0,0,.2),0 0 3px 1px rgba(0,0,0,.1)}.genFromComponent .arrayOrderList_item{position:relative;padding:25px 10px 12px;border-radius:2px;margin-bottom:6px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.genFromComponent .arrayOrderList_bottomAddBtn{text-align:right;padding:15px 10px;margin-bottom:10px}.genFromComponent .bottomAddBtn{width:40%;min-width:10px;max-width:180px}.genFromComponent .arrayListItem_content{padding-top:15px;-webkit-box-flex:1;-ms-flex:1;flex:1;margin:0 auto;-webkit-box-shadow:0 -1px 0 0 rgba(0,0,0,.05);box-shadow:0 -1px 0 0 rgba(0,0,0,.05)}.genFromComponent .arrayListItem_index,.genFromComponent .arrayListItem_operateTool{position:absolute;height:25px}.genFromComponent .arrayListItem_index{top:6px;line-height:18px;height:18px;padding:0 6px;background-color:rgba(0,0,0,.28);color:#fff;font-size:12px;border-radius:2px}.genFromComponent .arrayListItem_operateTool{width:75px;right:9px;top:-2px;text-align:right;font-size:0}.genFromComponent .arrayListItem_btn{vertical-align:top;display:inline-block;width:25px;height:25px;line-height:25px;padding:0;margin:0;font-size:14px;-webkit-appearance:none;-moz-appearance:none;appearance:none;outline:none;border:none;cursor:pointer;text-align:center;background:transparent;color:#666}.genFromComponent .arrayListItem_btn:hover{opacity:.6}.genFromComponent .arrayListItem_btn[disabled]{color:#999;opacity:.3!important;cursor:not-allowed}.genFromComponent .arrayListItem_orderBtn-bottom,.genFromComponent .arrayListItem_orderBtn-top{background-color:#f0f9eb}.genFromComponent .arrayListItem_btn-delete{background-color:#fef0f0}.genFromComponent .formFooter_item{text-align:right;border-top:1px solid rgba(0,0,0,.08);padding-top:10px}.genFromComponent.formInlineFooter>.fieldGroupWrap{display:inline-block;margin-right:10px}.genFromComponent .arrayListItem_content .genFormItem:last-child{margin-bottom:0}.genFromComponent.formInline .validateWidget{margin-right:0}.genFromComponent.formInline .formFooter_item{border-top:none;padding-top:0}.genFromComponent.formLabel-top .arrayListItem_content{padding-top:8px}.layoutColumn .layoutColumn_w100{width:100%!important;-ms-flex-preferred-size:100%!important;flex-basis:100%!important}.layoutColumn .fieldGroupWrap_box{width:100%;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-pack:start;-ms-flex-pack:start;justify-content:flex-start;-ms-flex-line-pack:start;align-content:flex-start}.layoutColumn .fieldGroupWrap_box>div{width:100%;-ms-flex-preferred-size:100%;flex-basis:100%}.layoutColumn .fieldGroupWrap_box>.genFormItem{-webkit-box-flex:0;-ms-flex-positive:0;flex-grow:0;-ms-flex-negative:0;flex-shrink:0;-webkit-box-sizing:border-box;box-sizing:border-box;padding-right:10px}.layoutColumn.layoutColumn-1 .fieldGroupWrap_box>.genFormItem{padding-right:0}.layoutColumn.layoutColumn-2 .fieldGroupWrap_box>.genFormItem{width:50%;-ms-flex-preferred-size:50%;flex-basis:50%}.layoutColumn.layoutColumn-3 .fieldGroupWrap_box>.genFormItem{width:33.333%;-ms-flex-preferred-size:33.333%;flex-basis:33.333%}";
 styleInject(css_248z);
 
-/**
- * Created by Liu.Jun on 2020/4/16 17:32.
- */
-function createForm(globalOptions = {}) {
+function createForm() {
+  var globalOptions = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
   return {
     name: 'ElementForm',
     props: vueProps,
-
-    data() {
-      const formData = getDefaultFormState(this.$props.schema, this.$props.value, this.$props.schema); // 保持v-model双向数据及时性
+    data: function data() {
+      var formData = getDefaultFormState(this.$props.schema, this.$props.value, this.$props.schema); // 保持v-model双向数据及时性
 
       this.emitFormDataChange(formData, this.value);
       return {
-        formData
+        formData: formData
       };
     },
-
     computed: {
-      footerParams() {
-        return {
+      footerParams: function footerParams() {
+        return _objectSpread2({
           show: true,
           okBtn: '保存',
-          cancelBtn: '取消',
-          ...this.formFooter
-        };
+          cancelBtn: '取消'
+        }, this.formFooter);
       }
-
     },
     watch: {
       formData: {
-        handler(newValue, oldValue) {
+        handler: function handler(newValue, oldValue) {
           this.emitFormDataChange(newValue, oldValue);
         },
-
         deep: true
       },
-
       // 用于初始化了formData，监听变更是否重新计算 formData
-      schema(newVal, oldVal) {
+      schema: function schema(newVal, oldVal) {
         this.willReceiveProps(newVal, oldVal);
       },
-
-      value(newVal, oldVal) {
+      value: function value(newVal, oldVal) {
         this.willReceiveProps(newVal, oldVal);
       }
-
     },
     methods: {
-      emitFormDataChange(newValue, oldValue) {
+      emitFormDataChange: function emitFormDataChange(newValue, oldValue) {
         // 支持v-model ，引用类型
         this.$emit('input', newValue); // change 事件，引用类型修改属性 newValue
 
         this.$emit('on-change', {
-          newValue,
-          oldValue
+          newValue: newValue,
+          oldValue: oldValue
         });
       },
-
       // 避免用于双向绑定v-model 可能导致的循环调用
-      willReceiveProps(newVal, oldVal) {
+      willReceiveProps: function willReceiveProps(newVal, oldVal) {
         if (!deepEquals(newVal, oldVal)) {
-          const formData = getDefaultFormState(this.$props.schema, this.$props.value, this.$props.schema);
+          var formData = getDefaultFormState(this.$props.schema, this.$props.value, this.$props.schema);
 
           if (!deepEquals(this.formData, formData)) {
             this.formData = formData;
           }
         }
       }
-
     },
+    render: function render(h) {
+      var _class;
 
-    render(h) {
-      const self = this; // default scoped slot
+      var self = this; // default scoped slot
 
-      const defaultSlot = this.$scopedSlots.default ? this.$scopedSlots.default({
+      var defaultSlot = this.$scopedSlots.default ? this.$scopedSlots.default({
         formData: self.formData,
-        formRefFn: () => self.$refs.genEditForm
+        formRefFn: function formRefFn() {
+          return self.$refs.genEditForm;
+        }
       }) : this.footerParams.show ? h(FormFooter, {
         props: {
-          globalOptions,
+          globalOptions: globalOptions,
           okBtn: self.footerParams.okBtn,
           cancelBtn: self.footerParams.cancelBtn
         },
         on: {
-          onCancel() {
+          onCancel: function onCancel() {
             self.$emit('on-cancel');
           },
-
-          onSubmit() {
-            self.$refs.genEditForm.validate((isValid, resData) => {
+          onSubmit: function onSubmit() {
+            self.$refs.genEditForm.validate(function (isValid, resData) {
               if (isValid) {
                 return self.$emit('on-submit', self.formData);
               }
@@ -11180,14 +11354,15 @@ function createForm(globalOptions = {}) {
               return self.$emit('on-validation-failed', resData);
             });
           }
-
         }
       }) : undefined;
-      const {
-        layoutColumn = 1,
-        ...formProps
-      } = self.$props.formProps;
-      const props = {
+
+      var _self$$props$formProp = self.$props.formProps,
+          _self$$props$formProp2 = _self$$props$formProp.layoutColumn,
+          layoutColumn = _self$$props$formProp2 === void 0 ? 1 : _self$$props$formProp2,
+          formProps = _objectWithoutProperties(_self$$props$formProp, ["layoutColumn"]);
+
+      var props = {
         schema: this.schema,
         uiSchema: this.uiSchema,
         errorSchema: this.errorSchema,
@@ -11198,34 +11373,25 @@ function createForm(globalOptions = {}) {
         // 根节点的数据
         curNodePath: '',
         // 当前节点路径
-        globalOptions,
+        globalOptions: globalOptions,
         // 全局配置，差异化ui框架
-        formProps: {
+        formProps: _objectSpread2({
           labelPosition: 'top',
-          labelSuffix: '：',
-          ...formProps
-        }
+          labelSuffix: '：'
+        }, formProps)
       };
       return h(globalOptions.COMPONENT_MAP.form, {
-        class: {
-          genFromComponent: true,
-          [`formLabel-${props.formProps.labelPosition}`]: true,
-          formInlineFooter: formProps.inlineFooter,
-          formInline: formProps.inline,
-          [`genFromComponent_${this.schema.id}Form`]: !!this.schema.id,
-          layoutColumn: !formProps.inline,
-          [`layoutColumn-${layoutColumn}`]: !formProps.inline
-        },
+        class: (_class = {
+          genFromComponent: true
+        }, _defineProperty(_class, "formLabel-".concat(props.formProps.labelPosition), true), _defineProperty(_class, "formInlineFooter", formProps.inlineFooter), _defineProperty(_class, "formInline", formProps.inline), _defineProperty(_class, "genFromComponent_".concat(this.schema.id, "Form"), !!this.schema.id), _defineProperty(_class, "layoutColumn", !formProps.inline), _defineProperty(_class, "layoutColumn-".concat(layoutColumn), !formProps.inline), _class),
         ref: 'genEditForm',
-        props: {
-          model: self.formData,
-          ...props.formProps
-        }
+        props: _objectSpread2({
+          model: self.formData
+        }, props.formProps)
       }, [h(SchemaField, {
-        props
+        props: props
       }), defaultSlot]);
     }
-
   };
 }
 
@@ -11248,24 +11414,26 @@ var script$1 = {
   name: 'CheckboxesWidget',
   props: {
     value: {
-      default: () => [],
+      default: function _default() {
+        return [];
+      },
       type: [Array]
     },
     enumOptions: {
-      default: () => [],
+      default: function _default() {
+        return [];
+      },
       type: [Array]
     }
   },
   computed: {
     checkList: {
-      get() {
+      get: function get() {
         return this.value;
       },
-
-      set(value) {
+      set: function set(value) {
         this.$emit('input', value);
       }
-
     }
   }
 };
@@ -11353,24 +11521,26 @@ var script$2 = {
   name: 'RadioWidget',
   props: {
     value: {
-      default: () => '',
+      default: function _default() {
+        return '';
+      },
       type: [String, Number, Boolean]
     },
     enumOptions: {
-      default: () => [],
+      default: function _default() {
+        return [];
+      },
       type: [Array]
     }
   },
   computed: {
     checkList: {
-      get() {
+      get: function get() {
         return this.value;
       },
-
-      set(value) {
+      set: function set(value) {
         this.$emit('input', value);
       }
-
     }
   }
 };
@@ -11462,20 +11632,20 @@ var script$3 = {
       type: null
     },
     enumOptions: {
-      default: () => [],
+      default: function _default() {
+        return [];
+      },
       type: [Array]
     }
   },
   computed: {
     selectList: {
-      get() {
+      get: function get() {
         return this.value;
       },
-
-      set(value) {
+      set: function set(value) {
         this.$emit('input', value);
       }
-
     }
   }
 };
@@ -11547,28 +11717,35 @@ __vue_render__$3._withStripped = true;
 /**
  * Created by Liu.Jun on 2020/7/22 13:21.
  */
-const f = s => `0${s}`.substr(-2);
+var f = function f(s) {
+  return "0".concat(s).substr(-2);
+};
 
 function formatDateStr(date, isDatetime) {
   if (!date) return '';
-  const dateObj = new Date(date);
+  var dateObj = new Date(date);
   if (isDatetime) return dateObj.toISOString();
-  const {
-    year,
-    month,
-    day
-  } = {
+  var _year$month$day = {
     year: dateObj.getFullYear(),
     month: dateObj.getMonth() + 1,
     day: dateObj.getDate()
-  };
-  return `${year}-${f(month)}-${f(day)}`;
+  },
+      year = _year$month$day.year,
+      month = _year$month$day.month,
+      day = _year$month$day.day;
+  return "".concat(year, "-").concat(f(month), "-").concat(f(day));
 }
 
-const toDateObj = value => Array.isArray(value) ? value.map(item => value && new Date(item)) : value && new Date(value);
+var toDateObj = function toDateObj(value) {
+  return Array.isArray(value) ? value.map(function (item) {
+    return value && new Date(item);
+  }) : value && new Date(value);
+};
 
 function isEmptyValue(value) {
-  return value === null || value === '' || Array.isArray(value) && value.every(item => item === '');
+  return value === null || value === '' || Array.isArray(value) && value.every(function (item) {
+    return item === '';
+  });
 }
 
 var DatePickerWidget = {
@@ -11590,16 +11767,14 @@ var DatePickerWidget = {
       default: false
     }
   },
-
-  data() {
+  data: function data() {
     return {
       originValue: toDateObj(this.value),
       formatValue: this.formatDate(this.value)
     };
   },
-
   watch: {
-    value(newVal) {
+    value: function value(newVal) {
       // 兼容 iview 绑定字符串类型值会导致无限循环的问题
       debugger;
 
@@ -11608,55 +11783,48 @@ var DatePickerWidget = {
         this.originValue = toDateObj(newVal);
       }
     }
-
   },
   computed: {
-    type() {
+    type: function type() {
       return this.isDatetime ? this.isRange ? 'datetimerange' : 'datetime' : this.isRange ? 'daterange' : 'date';
     }
-
   },
   methods: {
-    formatDate(val) {
-      const {
-        isRange,
-        isNumberValue,
-        isDatetime
-      } = this.$props;
-      let trueVal;
+    formatDate: function formatDate(val) {
+      var _this$$props = this.$props,
+          isRange = _this$$props.isRange,
+          isNumberValue = _this$$props.isNumberValue,
+          isDatetime = _this$$props.isDatetime;
+      var trueVal;
 
       if (isRange) {
-        trueVal = isEmptyValue(val) ? [] : val.map(item => isNumberValue ? new Date(item).valueOf() : formatDateStr(item, isDatetime));
+        trueVal = isEmptyValue(val) ? [] : val.map(function (item) {
+          return isNumberValue ? new Date(item).valueOf() : formatDateStr(item, isDatetime);
+        });
       } else {
         trueVal = isEmptyValue(val) ? undefined : isNumberValue ? new Date(val).valueOf() : formatDateStr(val, isDatetime);
       }
 
       return trueVal;
     }
-
   },
-
-  render(h) {
-    const self = this;
+  render: function render(h) {
+    var self = this;
     return h('date-picker', {
-      attrs: {
+      attrs: _objectSpread2({
         type: this.type,
-        value: this.originValue,
-        ...this.$attrs
-      },
-      on: { ...this.$listeners,
-
-        input(val) {
+        value: this.originValue
+      }, this.$attrs),
+      on: _objectSpread2(_objectSpread2({}, this.$listeners), {}, {
+        input: function input(val) {
           debugger;
           self.originValue = val;
           self.formatValue = self.formatDate(val);
           self.$emit('input', self.formatValue);
         }
-
-      }
+      })
     });
   }
-
 };
 
 /**
@@ -11665,12 +11833,10 @@ var DatePickerWidget = {
 var DateTimePickerWidget = {
   name: 'DateTimePickerWidget',
   functional: true,
-
-  render(h, context) {
+  render: function render(h, context) {
     context.data.attrs.isDatetime = true;
     return h(DatePickerWidget, context.data, context.children);
   }
-
 };
 
 /**
@@ -11679,19 +11845,15 @@ var DateTimePickerWidget = {
 var TimePickerWidget = {
   name: 'TimePickerWidget',
   functional: true,
-
-  render(h, context) {
-    const oldInputCall = context.data.on.input;
-    context.data.on = { ...context.data.on,
-
-      input(val) {
+  render: function render(h, context) {
+    var oldInputCall = context.data.on.input;
+    context.data.on = _objectSpread2(_objectSpread2({}, context.data.on), {}, {
+      input: function input(val) {
         oldInputCall.apply(context.data.on, [val === null ? undefined : val]);
       }
-
-    };
+    });
     return h('time-picker', context.data, context.children);
   }
-
 };
 
 /**
@@ -11707,7 +11869,9 @@ var UploadWidget = {
       type: [String, Array]
     },
     responseFileUrl: {
-      default: res => res ? res.url || res.data && res.data.url : '',
+      default: function _default(res) {
+        return res ? res.url || res.data && res.data.url : '';
+      },
       type: [Function]
     },
     btnText: {
@@ -11720,18 +11884,19 @@ var UploadWidget = {
       default: null
     }
   },
-
-  data() {
+  data: function data() {
     // 设置默认 fileList
-    const value = this.value;
-    const isArrayValue = Array.isArray(value);
-    let fileList = [];
+    var value = this.value;
+    var isArrayValue = Array.isArray(value);
+    var fileList = [];
 
     if (isArrayValue) {
-      fileList = value.map((item, index) => ({
-        name: `已上传文件（${index + 1}）`,
-        url: item
-      }));
+      fileList = value.map(function (item, index) {
+        return {
+          name: "\u5DF2\u4E0A\u4F20\u6587\u4EF6\uFF08".concat(index + 1, "\uFF09"),
+          url: item
+        };
+      });
     } else if (value) {
       fileList.push({
         name: '已上传文件',
@@ -11740,67 +11905,69 @@ var UploadWidget = {
     }
 
     return {
-      isArrayValue,
-      fileList
+      isArrayValue: isArrayValue,
+      fileList: fileList
     };
   },
-
   methods: {
-    emitValue(fileList) {
-      // v-model
-      let value;
+    emitValue: function emitValue(fileList) {
+      var _this = this;
 
-      const geUrl = fileItem => fileItem && (fileItem.response && this.responseFileUrl(fileItem.response) || fileItem.url) || '';
+      // v-model
+      var value;
+
+      var geUrl = function geUrl(fileItem) {
+        return fileItem && (fileItem.response && _this.responseFileUrl(fileItem.response) || fileItem.url) || '';
+      };
 
       if (this.isArrayValue) {
-        value = fileList.length ? fileList.reduce((pre, item) => {
-          const url = geUrl(item);
+        value = fileList.length ? fileList.reduce(function (pre, item) {
+          var url = geUrl(item);
           if (url) pre.push(url);
           return pre;
         }, []) : [];
       } else {
-        const fileItem = fileList[fileList.length - 1];
+        var fileItem = fileList[fileList.length - 1];
         value = geUrl(fileItem);
       }
 
       this.$emit('input', value);
     }
-
   },
+  render: function render() {
+    var _this2 = this;
 
-  render() {
-    const h = this.$createElement;
-    const attrs = this.$attrs;
-    const {
-      slots
-    } = this.$props;
-    const data = {
-      attrs: {
+    var h = this.$createElement;
+    var attrs = this.$attrs;
+    var slots = this.$props.slots;
+    var data = {
+      attrs: _objectSpread2(_objectSpread2({
         defaultFileList: this.fileList,
-        'on-error': () => {
-          if (this.$message) {
-            this.$message.error('文件上传失败');
+        'on-error': function onError() {
+          if (_this2.$message) {
+            _this2.$message.error('文件上传失败');
           }
-        },
-        ...attrs,
-        'on-remove': (file, fileList) => {
-          this.emitValue(fileList);
+        }
+      }, attrs), {}, {
+        'on-remove': function onRemove(file, fileList) {
+          _this2.emitValue(fileList);
 
           if (attrs['on-remove']) {
             attrs['on-remove'](file, fileList);
           }
         },
-        'on-success': (response, file, fileList) => {
-          this.emitValue(fileList); // 用户注册的 onSuccess
+        'on-success': function onSuccess(response, file, fileList) {
+          _this2.emitValue(fileList); // 用户注册的 onSuccess
+
 
           if (attrs['on-success']) {
             attrs['on-success'](response, file, fileList);
           }
         }
-      }
+      })
     };
     if (!this.isArrayValue) data.attrs.limit = 1;
-    const childVNode = [];
+    var childVNode = [];
 
     if (slots && slots.default) {
       childVNode.push(h('template', {
@@ -11822,7 +11989,6 @@ var UploadWidget = {
 
     return h('upload', data, childVNode);
   }
-
 };
 
 /**
@@ -11831,20 +11997,22 @@ var UploadWidget = {
 var SwitchWidget = {
   name: 'SwitchWidget',
   functional: true,
+  render: function render(h, context) {
+    var _context$props = context.props,
+        activeText = _context$props.activeText,
+        inactiveText = _context$props.inactiveText; // 转换elementUi activeText inactiveText 支持 iview slot
 
-  render(h, context) {
-    const {
-      activeText,
-      inactiveText
-    } = context.props; // 转换elementUi activeText inactiveText 支持 iview slot
-
-    const childNode = Object.entries({
+    var childNode = Object.entries({
       open: activeText,
       close: inactiveText
-    }).reduce((preVal, [slot, value]) => {
+    }).reduce(function (preVal, _ref) {
+      var _ref2 = _slicedToArray(_ref, 2),
+          slot = _ref2[0],
+          value = _ref2[1];
+
       if (value !== undefined) {
         preVal.push(h('span', {
-          slot
+          slot: slot
         }, [value]));
       }
 
@@ -11852,7 +12020,6 @@ var SwitchWidget = {
     }, []);
     return h('i-switch', context.data, childNode);
   }
-
 };
 
 /**
@@ -11861,47 +12028,46 @@ var SwitchWidget = {
 var InputNumberWidget = {
   name: 'SwitchWidget',
   functional: true,
-
-  render(h, context) {
+  render: function render(h, context) {
     // iview3 input number undefined 会默认为 1，需要抹平差异
     // 实际的数据为 undefined 保持和jsonSchema 一致
     // 传递给 iview 时转换为 null，兼容iview3清空场景
     if (context.data.attrs.value === undefined) context.data.attrs.value = null;
     return h('input-number', context.data, context.children);
   }
-
 };
 
-/**
- * Created by Liu.Jun on 2020/5/17 10:41 下午.
- */
-const widgetComponents = {
+var widgetComponents = {
   CheckboxesWidget: __vue_component__$1,
   RadioWidget: __vue_component__$2,
   SelectWidget: __vue_component__$3,
-  TimePickerWidget,
-  DatePickerWidget,
-  DateTimePickerWidget,
-  UploadWidget,
-  SwitchWidget,
-  InputNumberWidget
+  TimePickerWidget: TimePickerWidget,
+  DatePickerWidget: DatePickerWidget,
+  DateTimePickerWidget: DateTimePickerWidget,
+  UploadWidget: UploadWidget,
+  SwitchWidget: SwitchWidget,
+  InputNumberWidget: InputNumberWidget
 }; // 注册组件
 
-Object.entries(widgetComponents).forEach(([key, value]) => Vue.component(key, value));
+Object.entries(widgetComponents).forEach(function (_ref) {
+  var _ref2 = _slicedToArray(_ref, 2),
+      key = _ref2[0],
+      value = _ref2[1];
+
+  return Vue.component(key, value);
+});
 
 /**
  * Created by Liu.Jun on 2020/4/21 18:23.
  */
-const {
-  CheckboxesWidget,
-  RadioWidget,
-  SelectWidget,
-  TimePickerWidget: TimePickerWidget$1,
-  DatePickerWidget: DatePickerWidget$1,
-  DateTimePickerWidget: DateTimePickerWidget$1,
-  SwitchWidget: SwitchWidget$1,
-  InputNumberWidget: InputNumberWidget$1
-} = widgetComponents;
+var CheckboxesWidget = widgetComponents.CheckboxesWidget,
+    RadioWidget = widgetComponents.RadioWidget,
+    SelectWidget = widgetComponents.SelectWidget,
+    TimePickerWidget$1 = widgetComponents.TimePickerWidget,
+    DatePickerWidget$1 = widgetComponents.DatePickerWidget,
+    DateTimePickerWidget$1 = widgetComponents.DateTimePickerWidget,
+    SwitchWidget$1 = widgetComponents.SwitchWidget,
+    InputNumberWidget$1 = widgetComponents.InputNumberWidget;
 var WIDGET_MAP = {
   types: {
     boolean: SwitchWidget$1,
@@ -11928,47 +12094,45 @@ var WIDGET_MAP = {
 var css_248z$1 = ".genFromComponent.formLabel-top .ivu-form-item-label{line-height:26px;padding-bottom:6px}.genFromComponent .ivu-form-item-error-tip{padding-top:2px;position:absolute;display:-webkit-box!important;text-overflow:ellipsis;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;text-align:left;line-height:1.2}.genFromComponent .validateWidget .ivu-form-item-error-tip{padding:5px 0;position:relative}";
 styleInject(css_248z$1);
 
-/**
- * Created by Liu.Jun on 2019/11/29 11:25.
- */
-const JsonSchemaFormIview3 = createForm(Object.freeze({
+var JsonSchemaFormIview3 = createForm(Object.freeze({
   WIDGET_MAP: Object.freeze(WIDGET_MAP),
   COMPONENT_MAP: Object.freeze({
     form: {
       functional: true,
-
-      render(h, context) {
-        context.data.props = { ...context.data.props,
+      render: function render(h, context) {
+        context.data.props = _objectSpread2(_objectSpread2({}, context.data.props), {}, {
           labelWidth: context.data.props.labelPosition === 'top' || !context.data.props.labelWidth ? undefined : parseFloat(String(context.data.props.labelWidth))
-        };
+        });
         return h('i-form', context.data, context.children);
       }
-
     },
     formItem: {
       functional: true,
-
-      render(h, context) {
-        context.data.props = { ...context.data.props,
+      render: function render(h, context) {
+        context.data.props = _objectSpread2(_objectSpread2({}, context.data.props), {}, {
           labelWidth: context.data.props && context.data.props.labelWidth ? parseFloat(String(context.data.props.labelWidth)) : undefined
-        }; // https://github.com/vuejs/vue/issues/8380
+        }); // https://github.com/vuejs/vue/issues/8380
         // 具名插槽需要重新显示的指定，无法直接透传 Orz...
 
-        return h('form-item', context.data, Object.entries(context.slots()).map(([slotName, VNode]) => h('template', {
-          slot: slotName
-        }, VNode)));
-      }
+        return h('form-item', context.data, Object.entries(context.slots()).map(function (_ref) {
+          var _ref2 = _slicedToArray(_ref, 2),
+              slotName = _ref2[0],
+              VNode = _ref2[1];
 
+          return h('template', {
+            slot: slotName
+          }, VNode);
+        }));
+      }
     },
     button: 'i-button',
     popover: {
       functional: true,
+      render: function render(h, context) {
+        var _context$slots = context.slots(),
+            content = _context$slots.default,
+            defaults = _context$slots.reference; // 交互slot
 
-      render(h, context) {
-        const {
-          default: content,
-          reference: defaults
-        } = context.slots(); // 交互slot
 
         return h('poptip', context.data, [h('template', {
           slot: 'default'
@@ -11976,7 +12140,6 @@ const JsonSchemaFormIview3 = createForm(Object.freeze({
           slot: 'content'
         }, content)]);
       }
-
     }
   }),
   ICONS_MAP: Object.freeze({
