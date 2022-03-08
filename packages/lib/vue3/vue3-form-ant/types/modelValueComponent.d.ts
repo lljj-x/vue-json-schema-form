@@ -1,10 +1,8 @@
 declare function modelValueComponent(
     baseComponent: object | String | Function,
-    options: {
-        model: String
-    },
-    rootSchema: object,
-    includeUndefinedValues?: boolean,
+    options?: {
+        model?: String
+    }
 ): any;
 
 export default modelValueComponent;
